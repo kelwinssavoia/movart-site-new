@@ -1,0 +1,16 @@
+.grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 56px 48px; }
+@media (max-width: 800px) { .grid { grid-template-columns: 1fr; } }
+
+.card { display: flex; flex-direction: column; gap: 24px; }
+.photo { aspect-ratio: 4/5; border-radius: var(--mv-radius); }
+.cardRole { font-family: var(--mv-mono); font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--mv-accent); }
+.cardName { font-family: var(--mv-display); font-size: 36px; line-height: 1; font-weight: 400; letter-spacing: -0.01em; margin: 8px 0 16px; }
+.cardBio { color: var(--mv-fg-75); font-size: 15px; line-height: 1.65; margin: 0 0 20px; }
+.cardSpecs { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; }
+.cardMeta { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; padding-top: 20px; border-top: 1px solid var(--mv-line); margin-top: 20px; }
+.metaLbl { font-family: var(--mv-mono); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--mv-fg-50); margin-bottom: 4px; }
+.metaVal { font-size: 13px; color: var(--mv-fg-90); line-height: 1.5; }
+
+.philosophy { max-width: 760px; margin: 0 auto; text-align: center; }
+.philosophy p { font-family: var(--mv-display); font-size: clamp(22px, 2.4vw, 32px); font-weight: 300; line-height: 1.4; color: var(--mv-fg-85); margin: 0; text-wrap: pretty; }
+.philosophy p em { color: var(--mv-accent); font-style: italic; }

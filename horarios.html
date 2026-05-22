@@ -1,0 +1,673 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <title>Horários · MovArt Pilates</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+  <style id="mv-site-css">
+/* MovArt Pilates — site-wide styles
+   Shared across all pages. Locked to the user's choices:
+   - Dark mode default
+   - Sage accent (#84C4AF)
+   - Cormorant Garamond (display) + Inter (body)
+   - Soft 12px radii
+*/
+
+:root {
+  /* Brand palette */
+  --c-sage: #84C4AF;
+  --c-sage-soft: #b8dccd;
+  --c-sage-deep: #5fa68d;
+  --c-teal: #7BC8CD;
+  --c-lavender: #8C75BD;
+  --c-aubergine: #44384F;
+  --c-bone: #F2F1EE;
+  --c-paper: #FAF9F6;
+  --c-ink: #1B1820;
+
+  /* Theme tokens (dark) */
+  --mv-bg: #16131A;
+  --mv-band: #1F1B25;
+  --mv-band-2: #251F2E;
+  --mv-ink: #F2F1EE;
+  --mv-ink-soft: rgba(242, 241, 238, 0.7);
+  --mv-ink-mute: rgba(242, 241, 238, 0.5);
+  --mv-line: rgba(242, 241, 238, 0.10);
+  --mv-line-strong: rgba(242, 241, 238, 0.18);
+  --mv-accent: #84C4AF;
+
+  /* Foreground opacity scale (text on dark bg) */
+  --mv-fg-100: rgba(242, 241, 238, 1);
+  --mv-fg-90: rgba(242, 241, 238, 0.9);
+  --mv-fg-85: rgba(242, 241, 238, 0.85);
+  --mv-fg-75: rgba(242, 241, 238, 0.75);
+  --mv-fg-70: rgba(242, 241, 238, 0.7);
+  --mv-fg-60: rgba(242, 241, 238, 0.6);
+  --mv-fg-55: rgba(242, 241, 238, 0.55);
+  --mv-fg-50: rgba(242, 241, 238, 0.5);
+  --mv-fg-45: rgba(242, 241, 238, 0.45);
+  --mv-fg-40: rgba(242, 241, 238, 0.4);
+  --mv-fg-35: rgba(242, 241, 238, 0.35);
+  --mv-fg-30: rgba(242, 241, 238, 0.3);
+  --mv-fg-25: rgba(242, 241, 238, 0.25);
+
+  /* Type */
+  --mv-display: "Cormorant Garamond", Georgia, serif;
+  --mv-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --mv-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  /* Radii */
+  --mv-radius: 12px;
+  --mv-radius-pill: 999px;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--mv-bg);
+  color: var(--mv-ink);
+  font-family: var(--mv-sans);
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a { color: inherit; text-decoration: none; }
+button { font-family: inherit; }
+
+img, svg { display: block; max-width: 100%; }
+
+::selection { background: var(--mv-accent); color: var(--mv-bg); }
+
+/* ─── Layout primitives ────────────────────── */
+
+.mv-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.mv-container {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+@media (max-width: 720px) {
+  .mv-container { padding: 0 20px; }
+}
+
+.mv-section {
+  padding: 96px 0;
+}
+.mv-section--tight { padding: 64px 0; }
+.mv-section--lg { padding: 128px 0; }
+
+.mv-band-2 { background: var(--mv-band); }
+
+.mv-rule {
+  border: 0;
+  border-top: 1px solid var(--mv-line);
+  margin: 0;
+}
+
+/* ─── Header ───────────────────────────────── */
+
+.mv-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(22, 19, 26, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--mv-line);
+}
+
+.mv-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 76px;
+}
+
+.mv-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  letter-spacing: 0.04em;
+}
+.mv-brand__icon {
+  width: 32px; height: 32px;
+  display: grid; place-items: center;
+}
+.mv-brand__name {
+  font-family: var(--mv-sans);
+  font-weight: 500;
+  font-size: 14px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+.mv-brand__name span {
+  color: var(--mv-ink-mute);
+  font-weight: 400;
+  margin-left: 4px;
+}
+
+.mv-nav {
+  display: flex;
+  gap: 28px;
+  align-items: center;
+}
+.mv-nav a {
+  font-size: 14px;
+  color: var(--mv-fg-75);
+  transition: color .2s;
+}
+.mv-nav a:hover { color: var(--mv-ink); }
+.mv-nav a.is-active { color: var(--mv-accent); }
+
+.mv-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: var(--mv-radius-pill);
+  border: 1px solid var(--mv-accent);
+  color: var(--mv-accent);
+  font-size: 14px;
+  font-weight: 500;
+  transition: all .2s;
+}
+.mv-cta:hover {
+  background: var(--mv-accent);
+  color: var(--mv-bg);
+}
+.mv-cta--solid {
+  background: var(--mv-accent);
+  color: var(--mv-bg);
+}
+.mv-cta--solid:hover {
+  background: var(--c-sage-soft);
+  border-color: var(--c-sage-soft);
+}
+.mv-cta--ghost {
+  border-color: var(--mv-line-strong);
+  color: var(--mv-fg-85);
+}
+.mv-cta--ghost:hover {
+  background: var(--mv-band);
+  color: var(--mv-ink);
+  border-color: var(--mv-line-strong);
+}
+.mv-cta--lg {
+  padding: 16px 28px;
+  font-size: 15px;
+}
+
+@media (max-width: 900px) {
+  .mv-nav { display: none; }
+  .mv-header__inner { height: 64px; }
+}
+
+/* ─── Footer ───────────────────────────────── */
+
+.mv-footer {
+  margin-top: auto;
+  background: var(--mv-band);
+  border-top: 1px solid var(--mv-line);
+  padding: 64px 0 32px;
+}
+.mv-footer__grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 48px;
+}
+.mv-footer__col h4 {
+  font-family: var(--mv-sans);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--mv-fg-50);
+  margin: 0 0 16px;
+}
+.mv-footer__col ul {
+  list-style: none;
+  margin: 0; padding: 0;
+}
+.mv-footer__col li {
+  margin-bottom: 10px;
+  font-size: 14px;
+  color: var(--mv-fg-75);
+}
+.mv-footer__col a:hover { color: var(--mv-accent); }
+.mv-footer__bottom {
+  margin-top: 48px;
+  padding-top: 24px;
+  border-top: 1px solid var(--mv-line);
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--mv-fg-50);
+  letter-spacing: 0.04em;
+}
+.mv-footer__lead {
+  font-family: var(--mv-display);
+  font-size: 28px;
+  line-height: 1.2;
+  font-weight: 300;
+  margin: 0 0 16px;
+  letter-spacing: -0.01em;
+}
+.mv-footer__lead em {
+  color: var(--mv-accent);
+  font-style: italic;
+}
+@media (max-width: 800px) {
+  .mv-footer__grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+  .mv-footer__bottom { flex-direction: column; gap: 8px; }
+}
+
+/* ─── Page hero block ──────────────────────── */
+
+.mv-page-hero {
+  padding: 88px 0 72px;
+  border-bottom: 1px solid var(--mv-line);
+}
+.mv-eyebrow {
+  font-family: var(--mv-mono);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--mv-fg-55);
+  margin: 0 0 24px;
+}
+.mv-h1 {
+  font-family: var(--mv-display);
+  font-weight: 400;
+  font-size: clamp(48px, 7vw, 88px);
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+  margin: 0;
+  text-wrap: balance;
+}
+.mv-h1 em {
+  font-style: italic;
+  color: var(--mv-accent);
+}
+.mv-h2 {
+  font-family: var(--mv-display);
+  font-weight: 400;
+  font-size: clamp(36px, 4.5vw, 56px);
+  line-height: 1.05;
+  letter-spacing: -0.015em;
+  margin: 0;
+  text-wrap: balance;
+}
+.mv-h2 em {
+  font-style: italic;
+  color: var(--mv-accent);
+}
+.mv-h3 {
+  font-family: var(--mv-display);
+  font-weight: 400;
+  font-size: 28px;
+  line-height: 1.15;
+  margin: 0;
+}
+.mv-lead {
+  font-size: 18px;
+  line-height: 1.55;
+  color: var(--mv-fg-75);
+  max-width: 640px;
+  text-wrap: pretty;
+}
+
+/* ─── Reusable bits ────────────────────────── */
+
+.mv-placeholder {
+  background:
+    repeating-linear-gradient(135deg,
+      rgba(132, 196, 175, 0.18) 0 8px,
+      rgba(132, 196, 175, 0.06) 8px 16px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--mv-fg-55);
+  font: 11px/1.2 var(--mv-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-align: center;
+  padding: 16px;
+  border-radius: var(--mv-radius);
+}
+
+.mv-tag {
+  display: inline-block;
+  padding: 4px 10px;
+  border: 1px solid var(--mv-line-strong);
+  border-radius: var(--mv-radius-pill);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--mv-fg-70);
+  font-family: var(--mv-mono);
+}
+.mv-tag--accent {
+  border-color: var(--mv-accent);
+  color: var(--mv-accent);
+}
+
+.mv-card {
+  background: var(--mv-band);
+  border: 1px solid var(--mv-line);
+  border-radius: var(--mv-radius);
+  padding: 32px;
+}
+
+.mv-link {
+  color: var(--mv-accent);
+  border-bottom: 1px solid var(--mv-accent);
+  padding-bottom: 1px;
+  transition: opacity .2s;
+}
+.mv-link:hover { opacity: 0.7; }
+
+.mv-arrow::after {
+  content: " →";
+  display: inline-block;
+  transition: transform .2s;
+}
+a:hover .mv-arrow::after { transform: translateX(3px); }
+
+</style>
+  <style>
+    .agenda-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+    .agenda-table th, .agenda-table td {
+      padding: 14px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--mv-line);
+      vertical-align: top;
+    }
+    .agenda-table th {
+      font-family: var(--mv-mono);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--mv-fg-50);
+      font-weight: 400;
+      border-bottom: 1px solid var(--mv-line-strong);
+      padding-bottom: 16px;
+    }
+    .agenda-table td.h {
+      font-family: var(--mv-display);
+      font-size: 18px;
+      color: var(--mv-fg-90);
+      width: 90px;
+      white-space: nowrap;
+    }
+    .slot { display: inline-block; line-height: 1; vertical-align: middle; }
+    .slot.on { display: inline-block; width: 18px; height: 18px; border-radius: 9px; background: rgba(132,196,175,0.15); border: 1.5px solid var(--mv-accent); padding: 0; }
+    .slot.dash { color: var(--mv-fg-35); font-family: var(--mv-mono); }
+
+    .legend {
+      display: flex;
+      gap: 24px;
+      flex-wrap: wrap;
+      margin-top: 32px;
+      font-size: 13px;
+      color: var(--mv-fg-70);
+    }
+    .legend__dot {
+      display: inline-block; width: 10px; height: 10px; border-radius: 5px; margin-right: 8px;
+      vertical-align: middle;
+    }
+
+    .agenda-callouts {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 56px;
+    }
+    @media (max-width: 800px) { .agenda-callouts { grid-template-columns: 1fr; } }
+    .callout {
+      padding: 24px;
+      border: 1px solid var(--mv-line);
+      border-radius: var(--mv-radius);
+      background: var(--mv-band);
+    }
+    .callout__lbl {
+      font-family: var(--mv-mono);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--mv-accent);
+      margin-bottom: 12px;
+    }
+    .callout h3 {
+      margin: 0 0 8px;
+      font-family: var(--mv-display);
+      font-size: 22px;
+      font-weight: 400;
+    }
+    .callout p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--mv-fg-70);
+      line-height: 1.6;
+    }
+
+    @media (max-width: 720px) {
+      .agenda-table { font-size: 12px; }
+      .agenda-table td.h { font-size: 14px; width: 60px; }
+      .slot { padding: 4px 6px; font-size: 11px; }
+    }
+  </style>
+</head>
+<body data-page="horarios">
+  <div data-screen-label="05 Horários"></div>
+  <div data-mv-header></div>
+
+  <main>
+    <section class="mv-page-hero">
+      <div class="mv-container">
+        <p class="mv-eyebrow">Seg · qua · qui · 07h–21h · ter · sex · 08h–21h · sáb e dom · fechado</p>
+        <h1 class="mv-h1">Encaixe o<br><em>movimento</em> no seu dia.</h1>
+        <p class="mv-lead" style="margin-top: 32px;">
+          Atendemos no máximo <strong>4 pacientes por horário</strong>, sempre com profissional dedicada acompanhando cada execução. Reservas e ajustes são confirmados pelo WhatsApp.
+        </p>
+      </div>
+    </section>
+
+    <section class="mv-section">
+      <div class="mv-container">
+        <div style="overflow-x: auto;">
+                                <table class="agenda-table">
+          <thead>
+            <tr>
+              <th>Horário</th>
+              <th>Seg</th><th>Ter</th><th>Qua</th><th>Qui</th><th>Sex</th><th>Sáb</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="h">07:00</td><td><span class="slot on"></span></td><td><span class="slot dash">—</span></td><td><span class="slot on"></span></td><td><span class="slot on"></span></td><td><span class="slot dash">—</span></td><td><span class="slot dash">—</span></td></tr>
+            <tr><td class="h">08:00</td><td><span class="slot on"></span></td><td><span class="slot on"></span></td><td><span class="slot on"></span></td><td><span class="slot on"></span></td><td><span class="slot on"></span></td><td><span class="slot dash">—</span></td></tr>
+            <tr><td class="h">09:00</td><td><span class="slot on"></span></td><td><span class="slot on"></span></td><td><span class="slot on"></span></td><td><span class="slot on"></span></td><td><span class="slot on"></span></td><td><span class="slot dash">—</span></td></tr>
+            <tr><td class="h">10:00</td><td><span class="slot on"></span></td><td><span class="slot on"></span></td><td><span class="slot on"></span></td><td><span class="slot on"></span></td><td><span class="slot on"></span></td><td><span class="slot dash">—</span></td></tr>
+            <tr><td class="h">11:00</td><td><span class="slot on"></span></td><td><span class="slot on"></span></td><td><span class="slot on"></span></td><td><span class="slot on"></span></td><td><span class="slot on"></span></td><td><span class="slot dash">—</span></td></tr>
+            <tr><td class="h">12:00</td><td><span class="slot on"></span></td><td><span class="slot on"></span></td><td><span class="slot on"></span></td><td><span class="slot on"></span></td><td><span class="slot on"></span></td><td><span class="slot dash">—</span></td></tr>
+            <tr><td class="h">13:00</td><td><span class="slot dash">—</span></td><td><span class="slot on"></span></td><td><span class="slot dash">—</span></td><td><span class="slot dash">—</span></td><td><span class="slot on"></span></td><td><span class="slot dash">—</span></td></tr>
+            <tr><td class="h">14:00</td><td><span class="slot dash">—</span></td><td><span class="slot dash">—</span></td><td><span class="slot dash">—</span></td><td><span class="slot dash">—</span></td><td><span class="slot dash">—</span></td><td><span class="slot dash">—</span></td></tr>
+            <tr><td class="h">15:00</td><td><span class="slot on"></span></td><td><span class="slot on"></span></td><td><span class="slot on"></span></td><td><span class="slot on"></span></td><td><span class="slot on"></span></td><td><span class="slot dash">—</span></td></tr>
+            <tr><td class="h">16:00</td><td><span class="slot on"></span></td><td><span class="slot on"></span></td><td><span class="slot on"></span></td><td><span class="slot on"></span></td><td><span class="slot on"></span></td><td><span class="slot dash">—</span></td></tr>
+            <tr><td class="h">17:00</td><td><span class="slot on"></span></td><td><span class="slot on"></span></td><td><span class="slot on"></span></td><td><span class="slot on"></span></td><td><span class="slot on"></span></td><td><span class="slot dash">—</span></td></tr>
+            <tr><td class="h">18:00</td><td><span class="slot on"></span></td><td><span class="slot on"></span></td><td><span class="slot on"></span></td><td><span class="slot on"></span></td><td><span class="slot on"></span></td><td><span class="slot dash">—</span></td></tr>
+            <tr><td class="h">19:00</td><td><span class="slot on"></span></td><td><span class="slot on"></span></td><td><span class="slot on"></span></td><td><span class="slot on"></span></td><td><span class="slot on"></span></td><td><span class="slot dash">—</span></td></tr>
+            <tr><td class="h">20:00</td><td><span class="slot on"></span></td><td><span class="slot on"></span></td><td><span class="slot on"></span></td><td><span class="slot on"></span></td><td><span class="slot on"></span></td><td><span class="slot dash">—</span></td></tr>
+          </tbody>
+        </table>
+        </div>
+
+                <div class="legend">
+          <span><span class="legend__dot" style="background: var(--mv-accent);"></span>Atendimento disponível</span>
+          <span><span class="legend__dot" style="background: transparent; border: 1px dashed var(--mv-fg-35);"></span>Não atendemos</span>
+          <span style="color: var(--mv-fg-50);">Intervalo · seg/qua/qui · 13h–15h · ter/sex · 14h–15h · sáb e dom · fechado</span>
+        </div>
+
+        <div class="agenda-callouts">
+          <div class="callout">
+            <div class="callout__lbl">Capacidade</div>
+            <h3>Até 4 pacientes por horário</h3>
+            <p>Mantemos turmas pequenas para que cada execução seja acompanhada de perto. A profissional ajusta o exercício ao corpo presente — sempre.</p>
+          </div>
+          <div class="callout">
+            <div class="callout__lbl">Reserva</div>
+            <h3>Confirmação por WhatsApp</h3>
+            <p>O quadro mostra os horários em que atendemos. Para reservar de fato, basta uma mensagem — confirmamos o horário e a profissional em poucos minutos.</p>
+          </div>
+          <div class="callout">
+            <div class="callout__lbl">Frequência</div>
+            <h3>Mesmo horário fixo</h3>
+            <p>Quem treina conosco escolhe um ou dois horários fixos por semana. Isso garante regularidade e a mesma profissional a cada sessão.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="mv-section--tight mv-band-2">
+      <div class="mv-container" style="text-align: center;">
+        <h2 class="mv-h2" style="max-width: 720px; margin: 0 auto 24px;">
+          Achou um horário que <em>cabe</em>?
+        </h2>
+        <a class="mv-cta mv-cta--solid mv-cta--lg" href="contato.html">Reservar pelo WhatsApp</a>
+      </div>
+    </section>
+  </main>
+
+  <div data-mv-footer></div>
+  <script>
+// MovArt Pilates — shared header & footer
+// Renders into [data-mv-header] and [data-mv-footer] slots on each page.
+// The current page sets its slug via <body data-page="...">
+
+(function () {
+  const NAV = [
+    { slug: 'index',         label: 'Início',       href: 'index.html' },
+    { slug: 'sobre',         label: 'Sobre',        href: 'sobre.html' },
+    { slug: 'modalidades',   label: 'Modalidades',  href: 'modalidades.html' },
+    { slug: 'equipe',        label: 'Equipe',       href: 'equipe.html' },
+    { slug: 'estudio',       label: 'Estúdio',      href: 'estudio.html' },
+    { slug: 'horarios',      label: 'Horários',     href: 'horarios.html' },
+    { slug: 'blog',          label: 'Diário',       href: 'blog.html' },
+    { slug: 'contato',       label: 'Contato',      href: 'contato.html' },
+  ];
+
+  const LOGO = `
+    <svg viewBox="0 0 100 100" width="32" height="32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <g fill="none" stroke="#84C4AF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="50" cy="22" r="9"/>
+        <path d="M50 33 C 38 45, 38 60, 50 70 C 62 60, 62 45, 50 33 Z"/>
+        <path d="M28 78 Q 50 90 72 78"/>
+      </g>
+    </svg>
+  `;
+
+  function renderHeader(currentSlug) {
+    const navHtml = NAV.map(item => {
+      const cls = item.slug === currentSlug ? 'is-active' : '';
+      return `<a href="${item.href}" class="${cls}">${item.label}</a>`;
+    }).join('');
+
+    return `
+      <header class="mv-header">
+        <div class="mv-container mv-header__inner">
+          <a class="mv-brand" href="index.html" aria-label="MovArt Pilates · Início">
+            <span class="mv-brand__icon">${LOGO}</span>
+            <span class="mv-brand__name">MovArt <span>Pilates</span></span>
+          </a>
+          <nav class="mv-nav" aria-label="Navegação principal">${navHtml}</nav>
+          <a class="mv-cta" href="sessao-avaliacao.html">Sessão de avaliação <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </header>
+    `;
+  }
+
+  function renderFooter() {
+    return `
+      <footer class="mv-footer">
+        <div class="mv-container">
+          <div class="mv-footer__grid">
+            <div class="mv-footer__col">
+              <p class="mv-footer__lead">
+                Cada corpo é um <em>estudo de caso.</em>
+              </p>
+              <p style="font-size:14px; color: var(--mv-fg-70); margin: 0; max-width: 360px;">
+                Estúdio de Pilates em Bragança Paulista, com atendimento individualizado e raciocínio clínico aplicado ao movimento.
+              </p>
+            </div>
+            <div class="mv-footer__col">
+              <h4>Estúdio</h4>
+              <ul>
+                <li><a href="sobre.html">Sobre</a></li>
+                <li><a href="modalidades.html">Modalidades</a></li>
+                <li><a href="equipe.html">Equipe</a></li>
+                <li><a href="estudio.html">O espaço</a></li>
+              </ul>
+            </div>
+            <div class="mv-footer__col">
+              <h4>Visite</h4>
+              <ul>
+                <li><a href="horarios.html">Horários</a></li>
+                <li><a href="sessao-avaliacao.html">Sessão de avaliação</a></li>
+                <li><a href="blog.html">Diário</a></li>
+                <li><a href="contato.html">Contato</a></li>
+              </ul>
+            </div>
+            <div class="mv-footer__col">
+              <h4>Contato</h4>
+              <ul>
+                <li>Bragança Paulista — SP</li>
+                <li><a href="https://wa.me/5511930502841" target="_blank" rel="noopener">WhatsApp</a></li>
+                <li><a href="https://instagram.com/movart.pilates" target="_blank" rel="noopener">Instagram</a></li>
+                <li>contato@movartpilates.com</li>
+              </ul>
+            </div>
+          </div>
+          <div class="mv-footer__bottom">
+            <span>© ${new Date().getFullYear()} MovArt Pilates · Bragança Paulista</span>
+            <span>Movimento com raciocínio clínico</span>
+          </div>
+        </div>
+      </footer>
+    `;
+  }
+
+  function init() {
+    const slug = document.body.getAttribute('data-page') || '';
+    const headerSlot = document.querySelector('[data-mv-header]');
+    const footerSlot = document.querySelector('[data-mv-footer]');
+    if (headerSlot) headerSlot.innerHTML = renderHeader(slug);
+    if (footerSlot) footerSlot.innerHTML = renderFooter();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+
+</script>
+</body>
+</html>

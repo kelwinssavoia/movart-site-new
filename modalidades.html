@@ -1,0 +1,828 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <title>Modalidades · MovArt Pilates</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+  <style id="mv-site-css">
+/* MovArt Pilates — site-wide styles
+   Shared across all pages. Locked to the user's choices:
+   - Dark mode default
+   - Sage accent (#84C4AF)
+   - Cormorant Garamond (display) + Inter (body)
+   - Soft 12px radii
+*/
+
+:root {
+  /* Brand palette */
+  --c-sage: #84C4AF;
+  --c-sage-soft: #b8dccd;
+  --c-sage-deep: #5fa68d;
+  --c-teal: #7BC8CD;
+  --c-lavender: #8C75BD;
+  --c-aubergine: #44384F;
+  --c-bone: #F2F1EE;
+  --c-paper: #FAF9F6;
+  --c-ink: #1B1820;
+
+  /* Theme tokens (dark) */
+  --mv-bg: #16131A;
+  --mv-band: #1F1B25;
+  --mv-band-2: #251F2E;
+  --mv-ink: #F2F1EE;
+  --mv-ink-soft: rgba(242, 241, 238, 0.7);
+  --mv-ink-mute: rgba(242, 241, 238, 0.5);
+  --mv-line: rgba(242, 241, 238, 0.10);
+  --mv-line-strong: rgba(242, 241, 238, 0.18);
+  --mv-accent: #84C4AF;
+
+  /* Foreground opacity scale (text on dark bg) */
+  --mv-fg-100: rgba(242, 241, 238, 1);
+  --mv-fg-90: rgba(242, 241, 238, 0.9);
+  --mv-fg-85: rgba(242, 241, 238, 0.85);
+  --mv-fg-75: rgba(242, 241, 238, 0.75);
+  --mv-fg-70: rgba(242, 241, 238, 0.7);
+  --mv-fg-60: rgba(242, 241, 238, 0.6);
+  --mv-fg-55: rgba(242, 241, 238, 0.55);
+  --mv-fg-50: rgba(242, 241, 238, 0.5);
+  --mv-fg-45: rgba(242, 241, 238, 0.45);
+  --mv-fg-40: rgba(242, 241, 238, 0.4);
+  --mv-fg-35: rgba(242, 241, 238, 0.35);
+  --mv-fg-30: rgba(242, 241, 238, 0.3);
+  --mv-fg-25: rgba(242, 241, 238, 0.25);
+
+  /* Type */
+  --mv-display: "Cormorant Garamond", Georgia, serif;
+  --mv-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --mv-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  /* Radii */
+  --mv-radius: 12px;
+  --mv-radius-pill: 999px;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--mv-bg);
+  color: var(--mv-ink);
+  font-family: var(--mv-sans);
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a { color: inherit; text-decoration: none; }
+button { font-family: inherit; }
+
+img, svg { display: block; max-width: 100%; }
+
+::selection { background: var(--mv-accent); color: var(--mv-bg); }
+
+/* ─── Layout primitives ────────────────────── */
+
+.mv-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.mv-container {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+@media (max-width: 720px) {
+  .mv-container { padding: 0 20px; }
+}
+
+.mv-section {
+  padding: 96px 0;
+}
+.mv-section--tight { padding: 64px 0; }
+.mv-section--lg { padding: 128px 0; }
+
+.mv-band-2 { background: var(--mv-band); }
+
+.mv-rule {
+  border: 0;
+  border-top: 1px solid var(--mv-line);
+  margin: 0;
+}
+
+/* ─── Header ───────────────────────────────── */
+
+.mv-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(22, 19, 26, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--mv-line);
+}
+
+.mv-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 76px;
+}
+
+.mv-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  letter-spacing: 0.04em;
+}
+.mv-brand__icon {
+  width: 32px; height: 32px;
+  display: grid; place-items: center;
+}
+.mv-brand__name {
+  font-family: var(--mv-sans);
+  font-weight: 500;
+  font-size: 14px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+.mv-brand__name span {
+  color: var(--mv-ink-mute);
+  font-weight: 400;
+  margin-left: 4px;
+}
+
+.mv-nav {
+  display: flex;
+  gap: 28px;
+  align-items: center;
+}
+.mv-nav a {
+  font-size: 14px;
+  color: var(--mv-fg-75);
+  transition: color .2s;
+}
+.mv-nav a:hover { color: var(--mv-ink); }
+.mv-nav a.is-active { color: var(--mv-accent); }
+
+.mv-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: var(--mv-radius-pill);
+  border: 1px solid var(--mv-accent);
+  color: var(--mv-accent);
+  font-size: 14px;
+  font-weight: 500;
+  transition: all .2s;
+}
+.mv-cta:hover {
+  background: var(--mv-accent);
+  color: var(--mv-bg);
+}
+.mv-cta--solid {
+  background: var(--mv-accent);
+  color: var(--mv-bg);
+}
+.mv-cta--solid:hover {
+  background: var(--c-sage-soft);
+  border-color: var(--c-sage-soft);
+}
+.mv-cta--ghost {
+  border-color: var(--mv-line-strong);
+  color: var(--mv-fg-85);
+}
+.mv-cta--ghost:hover {
+  background: var(--mv-band);
+  color: var(--mv-ink);
+  border-color: var(--mv-line-strong);
+}
+.mv-cta--lg {
+  padding: 16px 28px;
+  font-size: 15px;
+}
+
+@media (max-width: 900px) {
+  .mv-nav { display: none; }
+  .mv-header__inner { height: 64px; }
+}
+
+/* ─── Footer ───────────────────────────────── */
+
+.mv-footer {
+  margin-top: auto;
+  background: var(--mv-band);
+  border-top: 1px solid var(--mv-line);
+  padding: 64px 0 32px;
+}
+.mv-footer__grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 48px;
+}
+.mv-footer__col h4 {
+  font-family: var(--mv-sans);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--mv-fg-50);
+  margin: 0 0 16px;
+}
+.mv-footer__col ul {
+  list-style: none;
+  margin: 0; padding: 0;
+}
+.mv-footer__col li {
+  margin-bottom: 10px;
+  font-size: 14px;
+  color: var(--mv-fg-75);
+}
+.mv-footer__col a:hover { color: var(--mv-accent); }
+.mv-footer__bottom {
+  margin-top: 48px;
+  padding-top: 24px;
+  border-top: 1px solid var(--mv-line);
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--mv-fg-50);
+  letter-spacing: 0.04em;
+}
+.mv-footer__lead {
+  font-family: var(--mv-display);
+  font-size: 28px;
+  line-height: 1.2;
+  font-weight: 300;
+  margin: 0 0 16px;
+  letter-spacing: -0.01em;
+}
+.mv-footer__lead em {
+  color: var(--mv-accent);
+  font-style: italic;
+}
+@media (max-width: 800px) {
+  .mv-footer__grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+  .mv-footer__bottom { flex-direction: column; gap: 8px; }
+}
+
+/* ─── Page hero block ──────────────────────── */
+
+.mv-page-hero {
+  padding: 88px 0 72px;
+  border-bottom: 1px solid var(--mv-line);
+}
+.mv-eyebrow {
+  font-family: var(--mv-mono);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--mv-fg-55);
+  margin: 0 0 24px;
+}
+.mv-h1 {
+  font-family: var(--mv-display);
+  font-weight: 400;
+  font-size: clamp(48px, 7vw, 88px);
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+  margin: 0;
+  text-wrap: balance;
+}
+.mv-h1 em {
+  font-style: italic;
+  color: var(--mv-accent);
+}
+.mv-h2 {
+  font-family: var(--mv-display);
+  font-weight: 400;
+  font-size: clamp(36px, 4.5vw, 56px);
+  line-height: 1.05;
+  letter-spacing: -0.015em;
+  margin: 0;
+  text-wrap: balance;
+}
+.mv-h2 em {
+  font-style: italic;
+  color: var(--mv-accent);
+}
+.mv-h3 {
+  font-family: var(--mv-display);
+  font-weight: 400;
+  font-size: 28px;
+  line-height: 1.15;
+  margin: 0;
+}
+.mv-lead {
+  font-size: 18px;
+  line-height: 1.55;
+  color: var(--mv-fg-75);
+  max-width: 640px;
+  text-wrap: pretty;
+}
+
+/* ─── Reusable bits ────────────────────────── */
+
+.mv-placeholder {
+  background:
+    repeating-linear-gradient(135deg,
+      rgba(132, 196, 175, 0.18) 0 8px,
+      rgba(132, 196, 175, 0.06) 8px 16px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--mv-fg-55);
+  font: 11px/1.2 var(--mv-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-align: center;
+  padding: 16px;
+  border-radius: var(--mv-radius);
+}
+
+.mv-tag {
+  display: inline-block;
+  padding: 4px 10px;
+  border: 1px solid var(--mv-line-strong);
+  border-radius: var(--mv-radius-pill);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--mv-fg-70);
+  font-family: var(--mv-mono);
+}
+.mv-tag--accent {
+  border-color: var(--mv-accent);
+  color: var(--mv-accent);
+}
+
+.mv-card {
+  background: var(--mv-band);
+  border: 1px solid var(--mv-line);
+  border-radius: var(--mv-radius);
+  padding: 32px;
+}
+
+.mv-link {
+  color: var(--mv-accent);
+  border-bottom: 1px solid var(--mv-accent);
+  padding-bottom: 1px;
+  transition: opacity .2s;
+}
+.mv-link:hover { opacity: 0.7; }
+
+.mv-arrow::after {
+  content: " →";
+  display: inline-block;
+  transition: transform .2s;
+}
+a:hover .mv-arrow::after { transform: translateX(3px); }
+
+</style>
+  <style>
+    .mod-toc {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 32px;
+    }
+    .mod-toc a {
+      padding: 8px 14px;
+      border: 1px solid var(--mv-line-strong);
+      border-radius: var(--mv-radius-pill);
+      font-size: 13px;
+      color: var(--mv-fg-85);
+      transition: all .2s;
+      font-family: var(--mv-mono);
+      letter-spacing: 0.04em;
+    }
+    .mod-toc a:hover {
+      border-color: var(--mv-accent);
+      color: var(--mv-accent);
+    }
+
+    .mod-list {
+      display: flex;
+      flex-direction: column;
+    }
+    .mod-item {
+      display: grid;
+      grid-template-columns: 80px 1fr 1.1fr;
+      gap: 48px;
+      padding: 56px 0;
+      border-bottom: 1px solid var(--mv-line);
+      align-items: start;
+    }
+    .mod-item:last-child { border-bottom: none; }
+    .mod-item__num {
+      font-family: var(--mv-mono);
+      font-size: 13px;
+      letter-spacing: 0.16em;
+      color: var(--mv-accent);
+      padding-top: 14px;
+    }
+    .mod-item__title h2 {
+      font-family: var(--mv-display);
+      font-size: clamp(36px, 4vw, 52px);
+      font-weight: 400;
+      line-height: 1;
+      letter-spacing: -0.015em;
+      margin: 0 0 16px;
+    }
+    .mod-item__title h2 em {
+      font-style: italic;
+      color: var(--mv-accent);
+    }
+    .mod-item__title .mod-tags {
+      display: flex; gap: 8px; flex-wrap: wrap;
+      margin-top: 20px;
+    }
+    .mod-item__body p {
+      margin: 0 0 16px;
+      color: var(--mv-fg-85);
+      font-size: 16px;
+      line-height: 1.65;
+    }
+    .mod-item__body .mod-meta {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px 32px;
+      margin-top: 24px;
+      padding-top: 20px;
+      border-top: 1px solid var(--mv-line);
+    }
+    .mod-meta__row {
+      display: flex; flex-direction: column; gap: 4px;
+    }
+    .mod-meta__lbl {
+      font-family: var(--mv-mono);
+      font-size: 11px;
+      color: var(--mv-fg-50);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+    .mod-meta__val {
+      font-size: 14px;
+      color: var(--mv-fg-90);
+    }
+    @media (max-width: 900px) {
+      .mod-item { grid-template-columns: 1fr; gap: 24px; padding: 40px 0; }
+      .mod-item__num { padding-top: 0; }
+    }
+
+    .mod-cta-band {
+      background: var(--mv-band);
+      padding: 64px 0;
+      text-align: center;
+      border-top: 1px solid var(--mv-line);
+      border-bottom: 1px solid var(--mv-line);
+    }
+  </style>
+</head>
+<body data-page="modalidades">
+  <div data-screen-label="02 Modalidades"></div>
+  <div data-mv-header></div>
+
+  <main>
+    <section class="mv-page-hero">
+      <div class="mv-container">
+        <p class="mv-eyebrow">09 modalidades · todas com plano individual</p>
+        <h1 class="mv-h1">Movimento, em<br>nove <em>direções.</em></h1>
+        <p class="mv-lead" style="margin-top: 32px;">
+          Todas as modalidades são atendidas em aparelhos clássicos de Pilates, com avaliação prévia e plano construído para o seu corpo. Nada é vendido em pacote pronto.
+        </p>
+        <nav class="mod-toc" aria-label="Índice das modalidades">
+          <a href="#m1">01 Aparelho</a>
+          <a href="#m2">02 Reformer</a>
+          <a href="#m3">03 Cadillac</a>
+          <a href="#m4">04 Chair</a>
+          <a href="#m5">05 Barrel</a>
+          <a href="#m6">06 Reabilitação</a>
+          <a href="#m7">07 Coluna</a>
+          <a href="#m8">08 Gestantes</a>
+          <a href="#m9">09 Performance</a>
+        </nav>
+      </div>
+    </section>
+
+    <section class="mv-section--tight">
+      <div class="mv-container">
+        <div class="mod-list">
+
+          <article class="mod-item" id="m1">
+            <div class="mod-item__num">01</div>
+            <div class="mod-item__title">
+              <h2>Pilates de <em>Aparelho</em></h2>
+              <div class="mod-tags">
+                <span class="mv-tag">Reformer · Cadillac · Chair · Barrel</span>
+                <span class="mv-tag">máx 4 por horário</span>
+              </div>
+            </div>
+            <div class="mod-item__body">
+              <p>O método clássico, executado em todos os aparelhos do estúdio. Uma sessão geralmente percorre 2 a 3 deles, escolhidos em função do plano daquela pessoa e do que o corpo está pedindo no dia.</p>
+              <p>É a porta de entrada da maioria dos pacientes — e onde a leitura do corpo acontece com mais detalhe.</p>
+              <div class="mod-meta">
+                <div class="mod-meta__row"><span class="mod-meta__lbl">Indicação</span><span class="mod-meta__val">Toda idade adulta, com ou sem queixa</span></div>
+                <div class="mod-meta__row"><span class="mod-meta__lbl">Duração</span><span class="mod-meta__val">50 minutos por sessão</span></div>
+                <div class="mod-meta__row"><span class="mod-meta__lbl">Frequência</span><span class="mod-meta__val">2 a 3 vezes por semana</span></div>
+                <div class="mod-meta__row"><span class="mod-meta__lbl">Pré-requisito</span><span class="mod-meta__val">Avaliação inicial</span></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="mod-item" id="m2">
+            <div class="mod-item__num">02</div>
+            <div class="mod-item__title">
+              <h2><em>Reformer</em></h2>
+              <div class="mod-tags">
+                <span class="mv-tag">Aparelho central</span>
+                <span class="mv-tag">Carga progressiva</span>
+              </div>
+            </div>
+            <div class="mod-item__body">
+              <p>O aparelho mais versátil do método. Permite trabalhar deitado, sentado, em pé, na carruagem ou de costas — e ajustar resistência por molas, milímetro a milímetro.</p>
+              <p>Excelente para quem precisa reaprender padrões básicos de movimento sem sobrecarregar articulações.</p>
+              <div class="mod-meta">
+                <div class="mod-meta__row"><span class="mod-meta__lbl">Foco</span><span class="mod-meta__val">Estabilidade central, mobilidade fluida</span></div>
+                <div class="mod-meta__row"><span class="mod-meta__lbl">Duração</span><span class="mod-meta__val">50 minutos</span></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="mod-item" id="m3">
+            <div class="mod-item__num">03</div>
+            <div class="mod-item__title">
+              <h2><em>Cadillac</em></h2>
+              <div class="mod-tags">
+                <span class="mv-tag">Trapézio</span>
+                <span class="mv-tag">Suspensão e tração</span>
+              </div>
+            </div>
+            <div class="mod-item__body">
+              <p>O aparelho mais imponente — e o mais clínico. Sua estrutura permite trabalhos de tração da coluna, suspensão e descarga de peso impossíveis em outros aparelhos.</p>
+              <p>Indispensável em planos de reabilitação e em sessões focadas em coluna.</p>
+              <div class="mod-meta">
+                <div class="mod-meta__row"><span class="mod-meta__lbl">Foco</span><span class="mod-meta__val">Tração, descompressão, alinhamento</span></div>
+                <div class="mod-meta__row"><span class="mod-meta__lbl">Indicação</span><span class="mod-meta__val">Coluna, pós-cirúrgico, gestantes</span></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="mod-item" id="m4">
+            <div class="mod-item__num">04</div>
+            <div class="mod-item__title">
+              <h2><em>Chair</em></h2>
+              <div class="mod-tags">
+                <span class="mv-tag">Estabilidade dinâmica</span>
+                <span class="mv-tag">Membros inferiores</span>
+              </div>
+            </div>
+            <div class="mod-item__body">
+              <p>Pequena, exigente, eficiente. Trabalha estabilidade em planos instáveis e força funcional, sobretudo em quadril, joelhos e tornozelos.</p>
+              <p>É um aparelho-coringa em sessões de performance e em finais de plano de reabilitação.</p>
+              <div class="mod-meta">
+                <div class="mod-meta__row"><span class="mod-meta__lbl">Foco</span><span class="mod-meta__val">Força funcional, equilíbrio</span></div>
+                <div class="mod-meta__row"><span class="mod-meta__lbl">Indicação</span><span class="mod-meta__val">Atletas, idosos, retorno ao esporte</span></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="mod-item" id="m5">
+            <div class="mod-item__num">05</div>
+            <div class="mod-item__title">
+              <h2><em>Barrel</em></h2>
+              <div class="mod-tags">
+                <span class="mv-tag">Mobilidade torácica</span>
+                <span class="mv-tag">Extensão de coluna</span>
+              </div>
+            </div>
+            <div class="mod-item__body">
+              <p>Curva amiga das colunas que passam o dia sentadas. O Barrel devolve mobilidade ao tórax, à cintura escapular e ao quadril em amplitudes que o solo não permite.</p>
+              <div class="mod-meta">
+                <div class="mod-meta__row"><span class="mod-meta__lbl">Foco</span><span class="mod-meta__val">Mobilidade torácica e de quadril</span></div>
+                <div class="mod-meta__row"><span class="mod-meta__lbl">Indicação</span><span class="mod-meta__val">Postura, dor cervical, pós-trabalho</span></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="mod-item" id="m6">
+            <div class="mod-item__num">06</div>
+            <div class="mod-item__title">
+              <h2><em>Reabilitação</em></h2>
+              <div class="mod-tags">
+                <span class="mv-tag mv-tag--accent">Acompanhamento clínico</span>
+                <span class="mv-tag">máx 4 por horário</span>
+              </div>
+            </div>
+            <div class="mod-item__body">
+              <p>Para quem chega com diagnóstico, encaminhamento médico ou pós-operatório. O plano dialoga com o profissional que acompanha o caso e respeita rigorosamente as fases de cicatrização e ganho de função.</p>
+              <p>É a modalidade que mais exige avaliação prévia detalhada e troca contínua com o paciente.</p>
+              <div class="mod-meta">
+                <div class="mod-meta__row"><span class="mod-meta__lbl">Indicação</span><span class="mod-meta__val">Pós-cirúrgicos, lesões, dor crônica</span></div>
+                <div class="mod-meta__row"><span class="mod-meta__lbl">Pré-requisito</span><span class="mod-meta__val">Avaliação clínica + atestado</span></div>
+                <div class="mod-meta__row"><span class="mod-meta__lbl">Frequência</span><span class="mod-meta__val">2 vezes por semana, mínimo</span></div>
+                <div class="mod-meta__row"><span class="mod-meta__lbl">Duração</span><span class="mod-meta__val">50 minutos</span></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="mod-item" id="m7">
+            <div class="mod-item__num">07</div>
+            <div class="mod-item__title">
+              <h2><em>Coluna</em></h2>
+              <div class="mod-tags">
+                <span class="mv-tag">Lombar · cervical · torácica</span>
+                <span class="mv-tag">máx 4 por horário</span>
+              </div>
+            </div>
+            <div class="mod-item__body">
+              <p>Plano focal para quem chega com dor lombar, cervical ou hérnias diagnosticadas. Trabalha estabilidade segmentar, mobilidade controlada e reeducação postural em ciclos curtos.</p>
+              <div class="mod-meta">
+                <div class="mod-meta__row"><span class="mod-meta__lbl">Indicação</span><span class="mod-meta__val">Dor crônica de coluna, hérnia, escoliose</span></div>
+                <div class="mod-meta__row"><span class="mod-meta__lbl">Foco</span><span class="mod-meta__val">Estabilidade, mobilidade, alívio</span></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="mod-item" id="m8">
+            <div class="mod-item__num">08</div>
+            <div class="mod-item__title">
+              <h2><em>Gestantes</em></h2>
+              <div class="mod-tags">
+                <span class="mv-tag mv-tag--accent">Pré e pós-natal</span>
+                <span class="mv-tag">Liberação obstétrica</span>
+              </div>
+            </div>
+            <div class="mod-item__body">
+              <p>Plano por trimestre, ajustado ao momento da gestação e ao parecer da obstetra. Trabalha mobilidade pélvica, força de membros inferiores, postura e preparação para o parto.</p>
+              <p>No pós-parto, retornamos ao corpo aos poucos — começando pelo assoalho pélvico e pela reorganização postural.</p>
+              <div class="mod-meta">
+                <div class="mod-meta__row"><span class="mod-meta__lbl">Pré-requisito</span><span class="mod-meta__val">Liberação obstétrica</span></div>
+                <div class="mod-meta__row"><span class="mod-meta__lbl">Início</span><span class="mod-meta__val">A partir da 12ª semana</span></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="mod-item" id="m9">
+            <div class="mod-item__num">09</div>
+            <div class="mod-item__title">
+              <h2><em>Performance</em></h2>
+              <div class="mod-tags">
+                <span class="mv-tag">Atletas e praticantes</span>
+                <span class="mv-tag">Complementar ao treino</span>
+              </div>
+            </div>
+            <div class="mod-item__body">
+              <p>Para corredores, ciclistas, jogadores e praticantes de força que querem prevenir lesões e ganhar eficiência. O Pilates entra como trabalho complementar — não substitui, mas potencializa.</p>
+              <div class="mod-meta">
+                <div class="mod-meta__row"><span class="mod-meta__lbl">Foco</span><span class="mod-meta__val">Estabilidade central, mobilidade, simetria</span></div>
+                <div class="mod-meta__row"><span class="mod-meta__lbl">Frequência</span><span class="mod-meta__val">1 a 2 vezes por semana</span></div>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <section class="mod-cta-band">
+      <div class="mv-container">
+        <h2 class="mv-h2" style="max-width: 720px; margin: 0 auto 24px;">
+          Não sabe qual <em>modalidade</em> é a sua?
+        </h2>
+        <p class="mv-lead" style="margin: 0 auto 32px;">
+          A primeira sessão é justamente para isso. Avaliamos juntos e desenhamos o plano.
+        </p>
+        <div style="display: inline-flex; gap: 16px; flex-wrap: wrap; justify-content: center;">
+          <a class="mv-cta mv-cta--solid mv-cta--lg" href="sessao-avaliacao.html">Agendar avaliação</a>
+          <a class="mv-cta mv-cta--ghost mv-cta--lg" href="contato.html">Falar pelo WhatsApp</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div data-mv-footer></div>
+  <script>
+// MovArt Pilates — shared header & footer
+// Renders into [data-mv-header] and [data-mv-footer] slots on each page.
+// The current page sets its slug via <body data-page="...">
+
+(function () {
+  const NAV = [
+    { slug: 'index',         label: 'Início',       href: 'index.html' },
+    { slug: 'sobre',         label: 'Sobre',        href: 'sobre.html' },
+    { slug: 'modalidades',   label: 'Modalidades',  href: 'modalidades.html' },
+    { slug: 'equipe',        label: 'Equipe',       href: 'equipe.html' },
+    { slug: 'estudio',       label: 'Estúdio',      href: 'estudio.html' },
+    { slug: 'horarios',      label: 'Horários',     href: 'horarios.html' },
+    { slug: 'blog',          label: 'Diário',       href: 'blog.html' },
+    { slug: 'contato',       label: 'Contato',      href: 'contato.html' },
+  ];
+
+  const LOGO = `
+    <svg viewBox="0 0 100 100" width="32" height="32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <g fill="none" stroke="#84C4AF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="50" cy="22" r="9"/>
+        <path d="M50 33 C 38 45, 38 60, 50 70 C 62 60, 62 45, 50 33 Z"/>
+        <path d="M28 78 Q 50 90 72 78"/>
+      </g>
+    </svg>
+  `;
+
+  function renderHeader(currentSlug) {
+    const navHtml = NAV.map(item => {
+      const cls = item.slug === currentSlug ? 'is-active' : '';
+      return `<a href="${item.href}" class="${cls}">${item.label}</a>`;
+    }).join('');
+
+    return `
+      <header class="mv-header">
+        <div class="mv-container mv-header__inner">
+          <a class="mv-brand" href="index.html" aria-label="MovArt Pilates · Início">
+            <span class="mv-brand__icon">${LOGO}</span>
+            <span class="mv-brand__name">MovArt <span>Pilates</span></span>
+          </a>
+          <nav class="mv-nav" aria-label="Navegação principal">${navHtml}</nav>
+          <a class="mv-cta" href="sessao-avaliacao.html">Sessão de avaliação <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </header>
+    `;
+  }
+
+  function renderFooter() {
+    return `
+      <footer class="mv-footer">
+        <div class="mv-container">
+          <div class="mv-footer__grid">
+            <div class="mv-footer__col">
+              <p class="mv-footer__lead">
+                Cada corpo é um <em>estudo de caso.</em>
+              </p>
+              <p style="font-size:14px; color: var(--mv-fg-70); margin: 0; max-width: 360px;">
+                Estúdio de Pilates em Bragança Paulista, com atendimento individualizado e raciocínio clínico aplicado ao movimento.
+              </p>
+            </div>
+            <div class="mv-footer__col">
+              <h4>Estúdio</h4>
+              <ul>
+                <li><a href="sobre.html">Sobre</a></li>
+                <li><a href="modalidades.html">Modalidades</a></li>
+                <li><a href="equipe.html">Equipe</a></li>
+                <li><a href="estudio.html">O espaço</a></li>
+              </ul>
+            </div>
+            <div class="mv-footer__col">
+              <h4>Visite</h4>
+              <ul>
+                <li><a href="horarios.html">Horários</a></li>
+                <li><a href="sessao-avaliacao.html">Sessão de avaliação</a></li>
+                <li><a href="blog.html">Diário</a></li>
+                <li><a href="contato.html">Contato</a></li>
+              </ul>
+            </div>
+            <div class="mv-footer__col">
+              <h4>Contato</h4>
+              <ul>
+                <li>Bragança Paulista — SP</li>
+                <li><a href="https://wa.me/5511930502841" target="_blank" rel="noopener">WhatsApp</a></li>
+                <li><a href="https://instagram.com/movart.pilates" target="_blank" rel="noopener">Instagram</a></li>
+                <li>contato@movartpilates.com</li>
+              </ul>
+            </div>
+          </div>
+          <div class="mv-footer__bottom">
+            <span>© ${new Date().getFullYear()} MovArt Pilates · Bragança Paulista</span>
+            <span>Movimento com raciocínio clínico</span>
+          </div>
+        </div>
+      </footer>
+    `;
+  }
+
+  function init() {
+    const slug = document.body.getAttribute('data-page') || '';
+    const headerSlot = document.querySelector('[data-mv-header]');
+    const footerSlot = document.querySelector('[data-mv-footer]');
+    if (headerSlot) headerSlot.innerHTML = renderHeader(slug);
+    if (footerSlot) footerSlot.innerHTML = renderFooter();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+
+</script>
+</body>
+</html>

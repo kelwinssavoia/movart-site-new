@@ -1,0 +1,888 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <title>Sessão de Avaliação · MovArt Pilates</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+  <style id="mv-site-css">
+/* MovArt Pilates — site-wide styles
+   Shared across all pages. Locked to the user's choices:
+   - Dark mode default
+   - Sage accent (#84C4AF)
+   - Cormorant Garamond (display) + Inter (body)
+   - Soft 12px radii
+*/
+
+:root {
+  /* Brand palette */
+  --c-sage: #84C4AF;
+  --c-sage-soft: #b8dccd;
+  --c-sage-deep: #5fa68d;
+  --c-teal: #7BC8CD;
+  --c-lavender: #8C75BD;
+  --c-aubergine: #44384F;
+  --c-bone: #F2F1EE;
+  --c-paper: #FAF9F6;
+  --c-ink: #1B1820;
+
+  /* Theme tokens (dark) */
+  --mv-bg: #16131A;
+  --mv-band: #1F1B25;
+  --mv-band-2: #251F2E;
+  --mv-ink: #F2F1EE;
+  --mv-ink-soft: rgba(242, 241, 238, 0.7);
+  --mv-ink-mute: rgba(242, 241, 238, 0.5);
+  --mv-line: rgba(242, 241, 238, 0.10);
+  --mv-line-strong: rgba(242, 241, 238, 0.18);
+  --mv-accent: #84C4AF;
+
+  /* Foreground opacity scale (text on dark bg) */
+  --mv-fg-100: rgba(242, 241, 238, 1);
+  --mv-fg-90: rgba(242, 241, 238, 0.9);
+  --mv-fg-85: rgba(242, 241, 238, 0.85);
+  --mv-fg-75: rgba(242, 241, 238, 0.75);
+  --mv-fg-70: rgba(242, 241, 238, 0.7);
+  --mv-fg-60: rgba(242, 241, 238, 0.6);
+  --mv-fg-55: rgba(242, 241, 238, 0.55);
+  --mv-fg-50: rgba(242, 241, 238, 0.5);
+  --mv-fg-45: rgba(242, 241, 238, 0.45);
+  --mv-fg-40: rgba(242, 241, 238, 0.4);
+  --mv-fg-35: rgba(242, 241, 238, 0.35);
+  --mv-fg-30: rgba(242, 241, 238, 0.3);
+  --mv-fg-25: rgba(242, 241, 238, 0.25);
+
+  /* Type */
+  --mv-display: "Cormorant Garamond", Georgia, serif;
+  --mv-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --mv-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  /* Radii */
+  --mv-radius: 12px;
+  --mv-radius-pill: 999px;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--mv-bg);
+  color: var(--mv-ink);
+  font-family: var(--mv-sans);
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a { color: inherit; text-decoration: none; }
+button { font-family: inherit; }
+
+img, svg { display: block; max-width: 100%; }
+
+::selection { background: var(--mv-accent); color: var(--mv-bg); }
+
+/* ─── Layout primitives ────────────────────── */
+
+.mv-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.mv-container {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+@media (max-width: 720px) {
+  .mv-container { padding: 0 20px; }
+}
+
+.mv-section {
+  padding: 96px 0;
+}
+.mv-section--tight { padding: 64px 0; }
+.mv-section--lg { padding: 128px 0; }
+
+.mv-band-2 { background: var(--mv-band); }
+
+.mv-rule {
+  border: 0;
+  border-top: 1px solid var(--mv-line);
+  margin: 0;
+}
+
+/* ─── Header ───────────────────────────────── */
+
+.mv-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(22, 19, 26, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--mv-line);
+}
+
+.mv-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 76px;
+}
+
+.mv-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  letter-spacing: 0.04em;
+}
+.mv-brand__icon {
+  width: 32px; height: 32px;
+  display: grid; place-items: center;
+}
+.mv-brand__name {
+  font-family: var(--mv-sans);
+  font-weight: 500;
+  font-size: 14px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+.mv-brand__name span {
+  color: var(--mv-ink-mute);
+  font-weight: 400;
+  margin-left: 4px;
+}
+
+.mv-nav {
+  display: flex;
+  gap: 28px;
+  align-items: center;
+}
+.mv-nav a {
+  font-size: 14px;
+  color: var(--mv-fg-75);
+  transition: color .2s;
+}
+.mv-nav a:hover { color: var(--mv-ink); }
+.mv-nav a.is-active { color: var(--mv-accent); }
+
+.mv-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: var(--mv-radius-pill);
+  border: 1px solid var(--mv-accent);
+  color: var(--mv-accent);
+  font-size: 14px;
+  font-weight: 500;
+  transition: all .2s;
+}
+.mv-cta:hover {
+  background: var(--mv-accent);
+  color: var(--mv-bg);
+}
+.mv-cta--solid {
+  background: var(--mv-accent);
+  color: var(--mv-bg);
+}
+.mv-cta--solid:hover {
+  background: var(--c-sage-soft);
+  border-color: var(--c-sage-soft);
+}
+.mv-cta--ghost {
+  border-color: var(--mv-line-strong);
+  color: var(--mv-fg-85);
+}
+.mv-cta--ghost:hover {
+  background: var(--mv-band);
+  color: var(--mv-ink);
+  border-color: var(--mv-line-strong);
+}
+.mv-cta--lg {
+  padding: 16px 28px;
+  font-size: 15px;
+}
+
+@media (max-width: 900px) {
+  .mv-nav { display: none; }
+  .mv-header__inner { height: 64px; }
+}
+
+/* ─── Footer ───────────────────────────────── */
+
+.mv-footer {
+  margin-top: auto;
+  background: var(--mv-band);
+  border-top: 1px solid var(--mv-line);
+  padding: 64px 0 32px;
+}
+.mv-footer__grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 48px;
+}
+.mv-footer__col h4 {
+  font-family: var(--mv-sans);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--mv-fg-50);
+  margin: 0 0 16px;
+}
+.mv-footer__col ul {
+  list-style: none;
+  margin: 0; padding: 0;
+}
+.mv-footer__col li {
+  margin-bottom: 10px;
+  font-size: 14px;
+  color: var(--mv-fg-75);
+}
+.mv-footer__col a:hover { color: var(--mv-accent); }
+.mv-footer__bottom {
+  margin-top: 48px;
+  padding-top: 24px;
+  border-top: 1px solid var(--mv-line);
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--mv-fg-50);
+  letter-spacing: 0.04em;
+}
+.mv-footer__lead {
+  font-family: var(--mv-display);
+  font-size: 28px;
+  line-height: 1.2;
+  font-weight: 300;
+  margin: 0 0 16px;
+  letter-spacing: -0.01em;
+}
+.mv-footer__lead em {
+  color: var(--mv-accent);
+  font-style: italic;
+}
+@media (max-width: 800px) {
+  .mv-footer__grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+  .mv-footer__bottom { flex-direction: column; gap: 8px; }
+}
+
+/* ─── Page hero block ──────────────────────── */
+
+.mv-page-hero {
+  padding: 88px 0 72px;
+  border-bottom: 1px solid var(--mv-line);
+}
+.mv-eyebrow {
+  font-family: var(--mv-mono);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--mv-fg-55);
+  margin: 0 0 24px;
+}
+.mv-h1 {
+  font-family: var(--mv-display);
+  font-weight: 400;
+  font-size: clamp(48px, 7vw, 88px);
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+  margin: 0;
+  text-wrap: balance;
+}
+.mv-h1 em {
+  font-style: italic;
+  color: var(--mv-accent);
+}
+.mv-h2 {
+  font-family: var(--mv-display);
+  font-weight: 400;
+  font-size: clamp(36px, 4.5vw, 56px);
+  line-height: 1.05;
+  letter-spacing: -0.015em;
+  margin: 0;
+  text-wrap: balance;
+}
+.mv-h2 em {
+  font-style: italic;
+  color: var(--mv-accent);
+}
+.mv-h3 {
+  font-family: var(--mv-display);
+  font-weight: 400;
+  font-size: 28px;
+  line-height: 1.15;
+  margin: 0;
+}
+.mv-lead {
+  font-size: 18px;
+  line-height: 1.55;
+  color: var(--mv-fg-75);
+  max-width: 640px;
+  text-wrap: pretty;
+}
+
+/* ─── Reusable bits ────────────────────────── */
+
+.mv-placeholder {
+  background:
+    repeating-linear-gradient(135deg,
+      rgba(132, 196, 175, 0.18) 0 8px,
+      rgba(132, 196, 175, 0.06) 8px 16px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--mv-fg-55);
+  font: 11px/1.2 var(--mv-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-align: center;
+  padding: 16px;
+  border-radius: var(--mv-radius);
+}
+
+.mv-tag {
+  display: inline-block;
+  padding: 4px 10px;
+  border: 1px solid var(--mv-line-strong);
+  border-radius: var(--mv-radius-pill);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--mv-fg-70);
+  font-family: var(--mv-mono);
+}
+.mv-tag--accent {
+  border-color: var(--mv-accent);
+  color: var(--mv-accent);
+}
+
+.mv-card {
+  background: var(--mv-band);
+  border: 1px solid var(--mv-line);
+  border-radius: var(--mv-radius);
+  padding: 32px;
+}
+
+.mv-link {
+  color: var(--mv-accent);
+  border-bottom: 1px solid var(--mv-accent);
+  padding-bottom: 1px;
+  transition: opacity .2s;
+}
+.mv-link:hover { opacity: 0.7; }
+
+.mv-arrow::after {
+  content: " →";
+  display: inline-block;
+  transition: transform .2s;
+}
+a:hover .mv-arrow::after { transform: translateX(3px); }
+
+</style>
+  <style>
+    .ae-hero {
+      padding: 96px 0 48px;
+    }
+    .ae-hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+    @media (max-width: 900px) { .ae-hero-grid { grid-template-columns: 1fr; gap: 48px; } }
+    .ae-hero-art {
+      aspect-ratio: 4/5;
+      border-radius: var(--mv-radius);
+    }
+    .ae-bullets {
+      list-style: none;
+      padding: 0;
+      margin: 32px 0 0;
+      display: grid;
+      gap: 14px;
+    }
+    .ae-bullets li {
+      display: grid;
+      grid-template-columns: 24px 1fr;
+      gap: 12px;
+      align-items: baseline;
+      color: var(--mv-fg-85);
+      font-size: 15px;
+    }
+    .ae-bullets li::before {
+      content: "→";
+      color: var(--mv-accent);
+      font-family: var(--mv-mono);
+      font-size: 14px;
+    }
+
+    .ae-steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+    @media (max-width: 800px) { .ae-steps { grid-template-columns: 1fr 1fr; } }
+    .ae-step {
+      padding-top: 24px;
+      border-top: 1px solid var(--mv-accent);
+    }
+    .ae-step__num {
+      font-family: var(--mv-mono);
+      font-size: 12px;
+      color: var(--mv-accent);
+      letter-spacing: 0.16em;
+      margin-bottom: 16px;
+    }
+    .ae-step h3 {
+      font-family: var(--mv-display);
+      font-size: 24px;
+      margin: 0 0 12px;
+      font-weight: 400;
+    }
+    .ae-step p {
+      font-size: 14px;
+      color: var(--mv-fg-70);
+      line-height: 1.6;
+      margin: 0;
+    }
+
+    .ae-eval {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: start;
+    }
+    @media (max-width: 900px) { .ae-eval { grid-template-columns: 1fr; gap: 32px; } }
+    .ae-eval__list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    .ae-eval__list li {
+      padding: 16px 0;
+      border-bottom: 1px solid var(--mv-line);
+      display: grid;
+      grid-template-columns: 100px 1fr;
+      gap: 16px;
+      align-items: baseline;
+    }
+    .ae-eval__list li:first-child { padding-top: 0; }
+    .ae-eval__lbl {
+      font-family: var(--mv-mono);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--mv-accent);
+    }
+    .ae-eval__val {
+      font-size: 14px;
+      color: var(--mv-fg-85);
+      line-height: 1.6;
+    }
+
+    /* Form */
+    .ae-form-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 64px;
+    }
+    @media (max-width: 900px) { .ae-form-grid { grid-template-columns: 1fr; gap: 40px; } }
+    .ae-form { display: grid; gap: 18px; }
+    .ae-field { display: flex; flex-direction: column; gap: 6px; }
+    .ae-field label {
+      font-family: var(--mv-mono);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--mv-fg-55);
+    }
+    .ae-field input, .ae-field select, .ae-field textarea {
+      background: transparent;
+      border: 1px solid var(--mv-line-strong);
+      border-radius: var(--mv-radius);
+      padding: 14px 16px;
+      color: var(--mv-ink);
+      font-family: inherit;
+      font-size: 15px;
+      transition: border-color .2s;
+      width: 100%;
+      box-sizing: border-box;
+    }
+    .ae-field select {
+      -webkit-appearance: none;
+      -moz-appearance: none;
+      appearance: none;
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'><path fill='none' stroke='%2384C4AF' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' d='M1 1.5l5 5 5-5'/></svg>");
+      background-repeat: no-repeat;
+      background-position: right 16px center;
+      background-size: 12px 8px;
+      padding-right: 44px;
+      cursor: pointer;
+    }
+    .ae-field select option { background: var(--mv-bg); color: var(--mv-ink); }
+    .ae-field input:focus, .ae-field select:focus, .ae-field textarea:focus {
+      outline: none; border-color: var(--mv-accent);
+    }
+    .ae-field textarea { min-height: 96px; resize: vertical; }
+    .ae-form button {
+      margin-top: 8px;
+      align-self: start;
+      padding: 16px 28px;
+      border: none;
+      background: var(--mv-accent);
+      color: var(--mv-bg);
+      border-radius: var(--mv-radius-pill);
+      font-size: 15px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background .2s;
+    }
+    .ae-form button:hover { background: var(--c-sage-soft); }
+
+    .ae-whats {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 20px 24px;
+      background: rgba(132,196,175,0.08);
+      border: 1px solid rgba(132,196,175,0.32);
+      border-radius: var(--mv-radius);
+      color: var(--mv-fg-90);
+      font-size: 14px;
+      transition: background .2s;
+    }
+    .ae-whats:hover { background: rgba(132,196,175,0.15); }
+    .ae-whats__icon {
+      width: 40px; height: 40px;
+      border-radius: 20px;
+      background: var(--mv-accent);
+      color: var(--mv-bg);
+      display: grid; place-items: center;
+      font-weight: 600; font-size: 18px;
+      flex-shrink: 0;
+    }
+    .ae-whats strong { display: block; font-family: var(--mv-display); font-size: 20px; font-weight: 400; }
+    .ae-whats span { color: var(--mv-fg-65); font-size: 13px; }
+
+    .ae-aside h3 {
+      font-family: var(--mv-display);
+      font-size: 28px;
+      margin: 0 0 16px;
+      font-weight: 400;
+    }
+    .ae-aside p { color: var(--mv-fg-75); font-size: 15px; line-height: 1.6; margin: 0 0 24px; }
+    .ae-aside ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+    .ae-aside li { display: grid; grid-template-columns: 18px 1fr; gap: 8px; font-size: 14px; color: var(--mv-fg-85); }
+    .ae-aside li::before { content: "·"; color: var(--mv-accent); font-weight: 700; }
+
+    .ae-price-band {
+      background: var(--mv-band);
+      border: 1px solid var(--mv-line);
+      border-radius: var(--mv-radius);
+      padding: 32px;
+      text-align: center;
+      margin-top: 32px;
+    }
+    .ae-price-band__lbl {
+      font-family: var(--mv-mono);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--mv-fg-55);
+      margin-bottom: 12px;
+    }
+    .ae-price-band__big {
+      font-family: var(--mv-display);
+      font-size: 40px;
+      color: var(--mv-accent);
+      font-weight: 300;
+    }
+    .ae-price-band__sub {
+      color: var(--mv-fg-70);
+      font-size: 14px;
+      margin-top: 8px;
+    }
+  </style>
+</head>
+<body data-page="sessao-avaliacao">
+  <div data-screen-label="06 Sessão de Avaliação"></div>
+  <div data-mv-header></div>
+
+  <main>
+    <!-- HERO -->
+    <section class="ae-hero">
+      <div class="mv-container">
+        <div class="ae-hero-grid">
+          <div>
+            <p class="mv-eyebrow">Primeira sessão · 60 minutos · R$ 50</p>
+            <h1 class="mv-h1">Comece pela<br><em>leitura</em> do seu corpo.</h1>
+            <p class="mv-lead" style="margin-top: 32px;">
+              Sua primeira visita à MovArt é uma <em>sessão de avaliação</em>. Tempo dedicado para entender seu histórico, analisar exames complementares quando houver e desenhar o ponto de partida do seu plano — em um aparelho escolhido conforme o seu perfil.
+            </p>
+            <ul class="ae-bullets">
+              <li>Anamnese aprofundada e leitura de exames</li>
+              <li>Avaliação dinâmica durante os exercícios</li>
+              <li>Trabalho focado em <strong>1 aparelho</strong> — sem rodízio</li>
+              <li>Plano inicial proposto ao final da sessão</li>
+            </ul>
+            <div style="margin-top: 36px; display: flex; gap: 14px; flex-wrap: wrap;">
+              <a class="mv-cta mv-cta--solid mv-cta--lg" href="#agendar">Agendar agora</a>
+              <a class="mv-cta mv-cta--ghost mv-cta--lg" href="https://wa.me/5511930502841" target="_blank" rel="noopener">Falar pelo WhatsApp</a>
+            </div>
+          </div>
+          <div class="mv-placeholder ae-hero-art">Foto · Avaliação · 4:5</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMO FUNCIONA -->
+    <section class="mv-section">
+      <div class="mv-container">
+        <p class="mv-eyebrow">Como funciona</p>
+        <h2 class="mv-h2" style="margin-bottom: 56px;">Quatro passos.<br>Sem <em>pressa</em>.</h2>
+
+        <div class="ae-steps">
+          <div class="ae-step">
+            <div class="ae-step__num">01</div>
+            <h3>Você agenda</h3>
+            <p>Pelo formulário desta página ou pelo WhatsApp. Confirmamos horário e profissional em poucos minutos, no horário comercial.</p>
+          </div>
+          <div class="ae-step">
+            <div class="ae-step__num">02</div>
+            <h3>Anamnese e exames</h3>
+            <p>Conversamos sobre seu histórico, queixas e prática atual. Solicitamos e analisamos todos os exames não-hemodinâmicos que você levar — ressonância, raio-x, tomografia, laudos posturais.</p>
+          </div>
+          <div class="ae-step">
+            <div class="ae-step__num">03</div>
+            <h3>Avaliação dinâmica</h3>
+            <p>Durante os exercícios em um aparelho, a profissional observa compensações, limitações de mobilidade, padrões de força e o comportamento do corpo em movimento real.</p>
+          </div>
+          <div class="ae-step">
+            <div class="ae-step__num">04</div>
+            <h3>Plano proposto</h3>
+            <p>Ao final, conversamos sobre o que vimos e propomos um plano inicial: frequência, modalidade principal e marcadores para a primeira reavaliação.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- O QUE AVALIAMOS -->
+    <section class="mv-section mv-band-2">
+      <div class="mv-container">
+        <div class="ae-eval">
+          <div>
+            <p class="mv-eyebrow">O que é avaliado</p>
+            <h2 class="mv-h2">Olhamos para <em>sete</em><br>frentes diferentes.</h2>
+            <p class="mv-lead" style="margin-top: 24px;">
+              Cada item gera um marcador. Esse conjunto vira a base do seu plano — e o referencial das reavaliações que faremos a cada 8 a 12 semanas.
+            </p>
+          </div>
+          <ul class="ae-eval__list">
+            <li><span class="ae-eval__lbl">Postura</span><span class="ae-eval__val">Análise estática e dinâmica em vista anterior, lateral e posterior.</span></li>
+            <li><span class="ae-eval__lbl">Mobilidade</span><span class="ae-eval__val">Amplitude funcional de coluna, quadril, ombros e tornozelo.</span></li>
+            <li><span class="ae-eval__lbl">Estabilidade</span><span class="ae-eval__val">Controle central, escapular e de membros inferiores em planos variados.</span></li>
+            <li><span class="ae-eval__lbl">Compensações</span><span class="ae-eval__val">Identificação dos atalhos que o corpo faz durante o movimento — e o que cada um revela.</span></li>
+            <li><span class="ae-eval__lbl">Força funcional</span><span class="ae-eval__val">Capacidade de gerar e sustentar força em padrões cotidianos.</span></li>
+            <li><span class="ae-eval__lbl">Coordenação</span><span class="ae-eval__val">Integração entre cinturas, ritmo e simetria de movimento.</span></li>
+            <li><span class="ae-eval__lbl">Histórico e exames</span><span class="ae-eval__val">Lesões prévias, cirurgias, dor crônica e leitura cruzada com ressonância, raio-x e demais laudos.</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- AGENDAR -->
+    <section class="mv-section" id="agendar">
+      <div class="mv-container">
+        <div class="ae-form-grid">
+          <div>
+            <p class="mv-eyebrow">Agendar</p>
+            <h2 class="mv-h2" style="margin-bottom: 32px;">Marque sua sessão de <em>avaliação</em>.</h2>
+
+            <form class="ae-form" onsubmit="event.preventDefault(); this.querySelector('button').textContent='Recebido — em breve confirmamos no WhatsApp';">
+              <div class="ae-field">
+                <label for="ae-nome">Nome completo</label>
+                <input id="ae-nome" name="nome" type="text" required>
+              </div>
+              <div class="ae-field">
+                <label for="ae-tel">WhatsApp</label>
+                <input id="ae-tel" name="tel" type="tel" placeholder="(11) 9 0000-0000" required>
+              </div>
+              <div class="ae-field">
+                <label for="ae-email">E-mail</label>
+                <input id="ae-email" name="email" type="email" required>
+              </div>
+              <div class="ae-field">
+                <label for="ae-pref">Preferência de horário</label>
+                <select id="ae-pref" name="pref">
+                  <option>Manhã (06h–11h)</option>
+                  <option>Início da tarde (14h–16h)</option>
+                  <option>Final do dia (17h–20h)</option>
+                  <option>Sábado pela manhã</option>
+                  <option>Sem preferência</option>
+                </select>
+              </div>
+              <div class="ae-field">
+                <label for="ae-msg">Algo que devemos saber? (opcional)</label>
+                <textarea id="ae-msg" name="mensagem" placeholder="Lesões, cirurgias, queixas, objetivos, exames que pretende levar…"></textarea>
+              </div>
+              <button type="submit">Solicitar agendamento</button>
+            </form>
+          </div>
+
+          <aside class="ae-aside">
+            <a class="ae-whats" href="https://wa.me/5511930502841" target="_blank" rel="noopener">
+              <span class="ae-whats__icon" aria-hidden="true">w</span>
+              <span>
+                <strong>Prefere WhatsApp?</strong>
+                <span>(11) 93050-2841 — resposta em poucos minutos no horário comercial.</span>
+              </span>
+            </a>
+
+            <div style="margin-top: 32px;">
+              <h3>Bom saber</h3>
+              <p>Algumas informações que costumam ajudar antes da primeira sessão.</p>
+              <ul>
+                <li>Use roupa confortável que permita ver os pés.</li>
+                <li>Pilates é feito descalço ou com meias antiderrapantes.</li>
+                <li>Traga seus exames de imagem e laudos, se houver.</li>
+                <li>Chegue 10 minutos antes, para a anamnese sem corre-corre.</li>
+                <li>A sessão dura 60 minutos e custa <strong>R$ 50</strong>.</li>
+              </ul>
+            </div>
+
+            <div class="ae-price-band">
+              <div class="ae-price-band__lbl">Investimento da sessão de avaliação</div>
+              <div class="ae-price-band__big">R$ 50</div>
+              <div class="ae-price-band__sub">Os planos de continuidade são apresentados ao final, conforme o que for proposto.</div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div data-mv-footer></div>
+  <script>
+// MovArt Pilates — shared header & footer
+// Renders into [data-mv-header] and [data-mv-footer] slots on each page.
+// The current page sets its slug via <body data-page="...">
+
+(function () {
+  const NAV = [
+    { slug: 'index',         label: 'Início',       href: 'index.html' },
+    { slug: 'sobre',         label: 'Sobre',        href: 'sobre.html' },
+    { slug: 'modalidades',   label: 'Modalidades',  href: 'modalidades.html' },
+    { slug: 'equipe',        label: 'Equipe',       href: 'equipe.html' },
+    { slug: 'estudio',       label: 'Estúdio',      href: 'estudio.html' },
+    { slug: 'horarios',      label: 'Horários',     href: 'horarios.html' },
+    { slug: 'blog',          label: 'Diário',       href: 'blog.html' },
+    { slug: 'contato',       label: 'Contato',      href: 'contato.html' },
+  ];
+
+  const LOGO = `
+    <svg viewBox="0 0 100 100" width="32" height="32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <g fill="none" stroke="#84C4AF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="50" cy="22" r="9"/>
+        <path d="M50 33 C 38 45, 38 60, 50 70 C 62 60, 62 45, 50 33 Z"/>
+        <path d="M28 78 Q 50 90 72 78"/>
+      </g>
+    </svg>
+  `;
+
+  function renderHeader(currentSlug) {
+    const navHtml = NAV.map(item => {
+      const cls = item.slug === currentSlug ? 'is-active' : '';
+      return `<a href="${item.href}" class="${cls}">${item.label}</a>`;
+    }).join('');
+
+    return `
+      <header class="mv-header">
+        <div class="mv-container mv-header__inner">
+          <a class="mv-brand" href="index.html" aria-label="MovArt Pilates · Início">
+            <span class="mv-brand__icon">${LOGO}</span>
+            <span class="mv-brand__name">MovArt <span>Pilates</span></span>
+          </a>
+          <nav class="mv-nav" aria-label="Navegação principal">${navHtml}</nav>
+          <a class="mv-cta" href="sessao-avaliacao.html">Sessão de avaliação <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </header>
+    `;
+  }
+
+  function renderFooter() {
+    return `
+      <footer class="mv-footer">
+        <div class="mv-container">
+          <div class="mv-footer__grid">
+            <div class="mv-footer__col">
+              <p class="mv-footer__lead">
+                Cada corpo é um <em>estudo de caso.</em>
+              </p>
+              <p style="font-size:14px; color: var(--mv-fg-70); margin: 0; max-width: 360px;">
+                Estúdio de Pilates em Bragança Paulista, com atendimento individualizado e raciocínio clínico aplicado ao movimento.
+              </p>
+            </div>
+            <div class="mv-footer__col">
+              <h4>Estúdio</h4>
+              <ul>
+                <li><a href="sobre.html">Sobre</a></li>
+                <li><a href="modalidades.html">Modalidades</a></li>
+                <li><a href="equipe.html">Equipe</a></li>
+                <li><a href="estudio.html">O espaço</a></li>
+              </ul>
+            </div>
+            <div class="mv-footer__col">
+              <h4>Visite</h4>
+              <ul>
+                <li><a href="horarios.html">Horários</a></li>
+                <li><a href="sessao-avaliacao.html">Sessão de avaliação</a></li>
+                <li><a href="blog.html">Diário</a></li>
+                <li><a href="contato.html">Contato</a></li>
+              </ul>
+            </div>
+            <div class="mv-footer__col">
+              <h4>Contato</h4>
+              <ul>
+                <li>Bragança Paulista — SP</li>
+                <li><a href="https://wa.me/" target="_blank" rel="noopener">WhatsApp</a></li>
+                <li><a href="https://instagram.com/" target="_blank" rel="noopener">Instagram</a></li>
+                <li>contato@movartpilates.com</li>
+              </ul>
+            </div>
+          </div>
+          <div class="mv-footer__bottom">
+            <span>© ${new Date().getFullYear()} MovArt Pilates · Bragança Paulista</span>
+            <span>Movimento com raciocínio clínico</span>
+          </div>
+        </div>
+      </footer>
+    `;
+  }
+
+  function init() {
+    const slug = document.body.getAttribute('data-page') || '';
+    const headerSlot = document.querySelector('[data-mv-header]');
+    const footerSlot = document.querySelector('[data-mv-footer]');
+    if (headerSlot) headerSlot.innerHTML = renderHeader(slug);
+    if (footerSlot) footerSlot.innerHTML = renderFooter();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+
+</script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+.table { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 520px; }
+.table th, .table td { padding: 14px 16px 14px 0; text-align: left; border-bottom: 1px solid var(--mv-line); vertical-align: middle; }
+.table th { font-family: var(--mv-mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--mv-fg-50); font-weight: 400; border-bottom: 1px solid var(--mv-line-strong); padding-bottom: 16px; }
+.hour { font-family: var(--mv-display); font-size: 18px; color: var(--mv-fg-90); width: 110px; white-space: nowrap; padding-left: 0; }
+.slotOn { display: inline-block; width: 18px; height: 18px; border-radius: 9px; background: rgba(132,196,175,0.15); border: 1.5px solid var(--mv-accent); }
+.slotDash { color: var(--mv-fg-35); font-family: var(--mv-mono); }
+
+.legend { display: flex; gap: 24px; flex-wrap: wrap; margin-top: 32px; font-size: 13px; color: var(--mv-fg-70); align-items: center; }
+.legendDotOn { display: inline-block; width: 10px; height: 10px; border-radius: 5px; background: var(--mv-accent); margin-right: 8px; vertical-align: middle; }
+.legendDotOff { display: inline-block; width: 10px; height: 10px; border-radius: 5px; border: 1px dashed var(--mv-fg-35); margin-right: 8px; vertical-align: middle; }
+.legendNote { color: var(--mv-fg-50); }
+
+.callouts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 56px; }
+@media (max-width: 800px) { .callouts { grid-template-columns: 1fr; } }
+.callout { padding: 24px; border: 1px solid var(--mv-line); border-radius: var(--mv-radius); background: var(--mv-band); }
+.calloutLbl { font-family: var(--mv-mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--mv-accent); margin-bottom: 12px; }
+.calloutTitle { margin: 0 0 8px; font-family: var(--mv-display); font-size: 22px; font-weight: 400; }
+.calloutBody { margin: 0; font-size: 14px; color: var(--mv-fg-70); line-height: 1.6; }

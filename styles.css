@@ -1,0 +1,40 @@
+/* MovArt Pilates — shared tokens */
+:root{
+  /* Brand palette (from MovArt brand) */
+  --c-sage: #84C4AF;       /* primary green */
+  --c-sage-soft: #b8dccd;
+  --c-teal: #7BC8CD;       /* secondary teal */
+  --c-lavender: #8C75BD;   /* accent lavender */
+  --c-aubergine: #44384F;  /* dark base */
+  --c-bone: #F2F1EE;       /* off-white */
+  --c-paper: #FAF9F6;
+  --c-ink: #1B1820;
+  --c-line: rgba(27,24,32,0.10);
+}
+
+/* shared placeholder pattern for "imagery to be replaced" */
+.movart-placeholder{
+  position: relative;
+  background:
+    repeating-linear-gradient(135deg,
+      rgba(132,196,175,0.10) 0 8px,
+      rgba(132,196,175,0.04) 8px 16px);
+  overflow: hidden;
+  display:flex; align-items:center; justify-content:center;
+  color: rgba(27,24,32,0.45);
+  font: 11px/1.2 'JetBrains Mono', ui-monospace, monospace;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-align:center; padding:14px;
+}
+.movart-placeholder.dark{
+  background:
+    repeating-linear-gradient(135deg,
+      rgba(132,196,175,0.18) 0 8px,
+      rgba(132,196,175,0.06) 8px 16px);
+  color: rgba(242,241,238,0.55);
+}
+
+/* hide scrollbars inside scroll regions on artboards */
+.movart-scroll::-webkit-scrollbar{display:none}
+.movart-scroll{scrollbar-width:none}

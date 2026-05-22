@@ -1,0 +1,1053 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <title>MovArt Pilates · Estúdio em Bragança Paulista</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+
+  <style>
+/* MovArt Pilates — shared tokens */
+:root{
+  /* Brand palette (from MovArt brand) */
+  --c-sage: #84C4AF;       /* primary green */
+  --c-sage-soft: #b8dccd;
+  --c-teal: #7BC8CD;       /* secondary teal */
+  --c-lavender: #8C75BD;   /* accent lavender */
+  --c-aubergine: #44384F;  /* dark base */
+  --c-bone: #F2F1EE;       /* off-white */
+  --c-paper: #FAF9F6;
+  --c-ink: #1B1820;
+  --c-line: var(--mv-fg-10);
+}
+
+/* shared placeholder pattern for "imagery to be replaced" */
+.movart-placeholder{
+  position: relative;
+  background:
+    repeating-linear-gradient(135deg,
+      rgba(132,196,175,0.10) 0 8px,
+      rgba(132,196,175,0.04) 8px 16px);
+  overflow: hidden;
+  display:flex; align-items:center; justify-content:center;
+  color: var(--mv-fg-45);
+  font: 11px/1.2 'JetBrains Mono', ui-monospace, monospace;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-align:center; padding:14px;
+}
+.movart-placeholder.dark{
+  background:
+    repeating-linear-gradient(135deg,
+      rgba(132,196,175,0.18) 0 8px,
+      rgba(132,196,175,0.06) 8px 16px);
+  color: rgba(242,241,238,0.55);
+}
+
+/* hide scrollbars inside scroll regions on artboards */
+.movart-scroll::-webkit-scrollbar{display:none}
+.movart-scroll{scrollbar-width:none}
+
+  </style>
+
+  <style>
+    html, body { margin:0; padding:0; }
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: #16131A;
+    }
+    a { color: inherit; text-decoration: none; cursor: pointer; }
+
+    /* Locked theme: dark, sage accent, soft radius, Cormorant + Inter */
+    .theme-root {
+      --mv-display: '"Cormorant Garamond", Georgia, serif';
+      --mv-sans: '"Inter", system-ui, sans-serif';
+      --mv-accent: #84C4AF;
+      --mv-radius: 12px;
+      --mv-radius-pill: 999px;
+      --mv-bg: #16131A;
+      --mv-band: #1F1B25;
+      --mv-ink: #F2F1EE;
+      --mv-ink-soft: rgba(242,241,238,0.7);
+      --mv-line: rgba(242,241,238,0.10);
+      background: var(--mv-bg);
+      color: var(--mv-ink);
+    }
+    .theme-root .movart-placeholder {
+      background:
+        repeating-linear-gradient(135deg,
+          rgba(132,196,175,0.18) 0 8px,
+          rgba(132,196,175,0.06) 8px 16px);
+      color: rgba(242,241,238,0.55);
+    }
+  </style>
+
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<style>
+    .theme-root[data-mv-mode="light"] {
+  --mv-fg-10: rgba(27,24,32,0.10);
+  --mv-fg-45: rgba(27,24,32,0.45);
+  --mv-fg-8: rgba(27,24,32,0.08);
+  --mv-fg-70: rgba(27,24,32,0.7);
+  --mv-fg-50: rgba(27,24,32,0.5);
+  --mv-fg-15: rgba(27,24,32,0.15);
+  --mv-fg-60: rgba(27,24,32,0.6);
+  --mv-fg-10: rgba(27,24,32,0.1);
+  --mv-fg-65: rgba(27,24,32,0.65);
+  --mv-fg-75: rgba(27,24,32,0.75);
+  --mv-fg-55: rgba(27,24,32,0.55);
+  --mv-fg-80: rgba(27,24,32,0.8);
+  --mv-fg-45: rgba(27,24,32,.45);
+    }
+    .theme-root[data-mv-mode="dark"] {
+  --mv-fg-10: rgba(242,241,238,0.10);
+  --mv-fg-45: rgba(242,241,238,0.45);
+  --mv-fg-8: rgba(242,241,238,0.08);
+  --mv-fg-70: rgba(242,241,238,0.7);
+  --mv-fg-50: rgba(242,241,238,0.5);
+  --mv-fg-15: rgba(242,241,238,0.15);
+  --mv-fg-60: rgba(242,241,238,0.6);
+  --mv-fg-10: rgba(242,241,238,0.1);
+  --mv-fg-65: rgba(242,241,238,0.65);
+  --mv-fg-75: rgba(242,241,238,0.75);
+  --mv-fg-55: rgba(242,241,238,0.55);
+  --mv-fg-80: rgba(242,241,238,0.8);
+  --mv-fg-45: rgba(242,241,238,.45);
+    }
+</style>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script type="text/babel">
+
+// tweaks-panel.jsx
+// Reusable Tweaks shell + form-control helpers.
+//
+// Owns the host protocol (listens for __activate_edit_mode / __deactivate_edit_mode,
+// posts __edit_mode_available / __edit_mode_set_keys / __edit_mode_dismissed) so
+// individual prototypes don't re-roll it. Ships a consistent set of controls so you
+// don't hand-draw <input type="range">, segmented radios, steppers, etc.
+//
+// Usage (in an HTML file that loads React + Babel):
+//
+//   const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
+//     "primaryColor": "#D97757",
+//     "fontSize": 16,
+//     "density": "regular",
+//     "dark": false
+//   }/*EDITMODE-END*/;
+//
+//   function App() {
+//     const [t, setTweak] = useTweaks(TWEAK_DEFAULTS);
+//     return (
+//       <div style={{ fontSize: t.fontSize, color: t.primaryColor }}>
+//         Hello
+//         <TweaksPanel>
+//           <TweakSection label="Typography" />
+//           <TweakSlider label="Font size" value={t.fontSize} min={10} max={32} unit="px"
+//                        onChange={(v) => setTweak('fontSize', v)} />
+//           <TweakRadio  label="Density" value={t.density}
+//                        options={['compact', 'regular', 'comfy']}
+//                        onChange={(v) => setTweak('density', v)} />
+//           <TweakSection label="Theme" />
+//           <TweakColor  label="Primary" value={t.primaryColor}
+//                        onChange={(v) => setTweak('primaryColor', v)} />
+//           <TweakToggle label="Dark mode" value={t.dark}
+//                        onChange={(v) => setTweak('dark', v)} />
+//         </TweaksPanel>
+//       </div>
+//     );
+//   }
+//
+// ─────────────────────────────────────────────────────────────────────────────
+
+const __TWEAKS_STYLE = `
+  .twk-panel{position:fixed;right:16px;bottom:16px;z-index:2147483646;width:280px;
+    max-height:calc(100vh - 32px);display:flex;flex-direction:column;
+    background:rgba(250,249,247,.78);color:#29261b;
+    -webkit-backdrop-filter:blur(24px) saturate(160%);backdrop-filter:blur(24px) saturate(160%);
+    border:.5px solid rgba(255,255,255,.6);border-radius:14px;
+    box-shadow:0 1px 0 rgba(255,255,255,.5) inset,0 12px 40px rgba(0,0,0,.18);
+    font:11.5px/1.4 ui-sans-serif,system-ui,-apple-system,sans-serif;overflow:hidden}
+  .twk-hd{display:flex;align-items:center;justify-content:space-between;
+    padding:10px 8px 10px 14px;cursor:move;user-select:none}
+  .twk-hd b{font-size:12px;font-weight:600;letter-spacing:.01em}
+  .twk-x{appearance:none;border:0;background:transparent;color:rgba(41,38,27,.55);
+    width:22px;height:22px;border-radius:6px;cursor:default;font-size:13px;line-height:1}
+  .twk-x:hover{background:rgba(0,0,0,.06);color:#29261b}
+  .twk-body{padding:2px 14px 14px;display:flex;flex-direction:column;gap:10px;
+    overflow-y:auto;overflow-x:hidden;min-height:0;
+    scrollbar-width:thin;scrollbar-color:rgba(0,0,0,.15) transparent}
+  .twk-body::-webkit-scrollbar{width:8px}
+  .twk-body::-webkit-scrollbar-track{background:transparent;margin:2px}
+  .twk-body::-webkit-scrollbar-thumb{background:rgba(0,0,0,.15);border-radius:4px;
+    border:2px solid transparent;background-clip:content-box}
+  .twk-body::-webkit-scrollbar-thumb:hover{background:rgba(0,0,0,.25);
+    border:2px solid transparent;background-clip:content-box}
+  .twk-row{display:flex;flex-direction:column;gap:5px}
+  .twk-row-h{flex-direction:row;align-items:center;justify-content:space-between;gap:10px}
+  .twk-lbl{display:flex;justify-content:space-between;align-items:baseline;
+    color:rgba(41,38,27,.72)}
+  .twk-lbl>span:first-child{font-weight:500}
+  .twk-val{color:rgba(41,38,27,.5);font-variant-numeric:tabular-nums}
+
+  .twk-sect{font-size:10px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
+    color:rgba(41,38,27,.45);padding:10px 0 0}
+  .twk-sect:first-child{padding-top:0}
+
+  .twk-field{appearance:none;width:100%;height:26px;padding:0 8px;
+    border:.5px solid rgba(0,0,0,.1);border-radius:7px;
+    background:rgba(255,255,255,.6);color:inherit;font:inherit;outline:none}
+  .twk-field:focus{border-color:rgba(0,0,0,.25);background:rgba(255,255,255,.85)}
+  select.twk-field{padding-right:22px;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'><path fill='rgba(0,0,0,.5)' d='M0 0h10L5 6z'/></svg>");
+    background-repeat:no-repeat;background-position:right 8px center}
+
+  .twk-slider{appearance:none;-webkit-appearance:none;width:100%;height:4px;margin:6px 0;
+    border-radius:999px;background:rgba(0,0,0,.12);outline:none}
+  .twk-slider::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;
+    width:14px;height:14px;border-radius:50%;background:#fff;
+    border:.5px solid rgba(0,0,0,.12);box-shadow:0 1px 3px rgba(0,0,0,.2);cursor:default}
+  .twk-slider::-moz-range-thumb{width:14px;height:14px;border-radius:50%;
+    background:#fff;border:.5px solid rgba(0,0,0,.12);box-shadow:0 1px 3px rgba(0,0,0,.2);cursor:default}
+
+  .twk-seg{position:relative;display:flex;padding:2px;border-radius:8px;
+    background:rgba(0,0,0,.06);user-select:none}
+  .twk-seg-thumb{position:absolute;top:2px;bottom:2px;border-radius:6px;
+    background:rgba(255,255,255,.9);box-shadow:0 1px 2px rgba(0,0,0,.12);
+    transition:left .15s cubic-bezier(.3,.7,.4,1),width .15s}
+  .twk-seg.dragging .twk-seg-thumb{transition:none}
+  .twk-seg button{appearance:none;position:relative;z-index:1;flex:1;border:0;
+    background:transparent;color:inherit;font:inherit;font-weight:500;min-height:22px;
+    border-radius:6px;cursor:default;padding:4px 6px;line-height:1.2;
+    overflow-wrap:anywhere}
+
+  .twk-toggle{position:relative;width:32px;height:18px;border:0;border-radius:999px;
+    background:rgba(0,0,0,.15);transition:background .15s;cursor:default;padding:0}
+  .twk-toggle[data-on="1"]{background:#34c759}
+  .twk-toggle i{position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;
+    background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.25);transition:transform .15s}
+  .twk-toggle[data-on="1"] i{transform:translateX(14px)}
+
+  .twk-num{display:flex;align-items:center;height:26px;padding:0 0 0 8px;
+    border:.5px solid rgba(0,0,0,.1);border-radius:7px;background:rgba(255,255,255,.6)}
+  .twk-num-lbl{font-weight:500;color:rgba(41,38,27,.6);cursor:ew-resize;
+    user-select:none;padding-right:8px}
+  .twk-num input{flex:1;min-width:0;height:100%;border:0;background:transparent;
+    font:inherit;font-variant-numeric:tabular-nums;text-align:right;padding:0 8px 0 0;
+    outline:none;color:inherit;-moz-appearance:textfield}
+  .twk-num input::-webkit-inner-spin-button,.twk-num input::-webkit-outer-spin-button{
+    -webkit-appearance:none;margin:0}
+  .twk-num-unit{padding-right:8px;color:rgba(41,38,27,.45)}
+
+  .twk-btn{appearance:none;height:26px;padding:0 12px;border:0;border-radius:7px;
+    background:rgba(0,0,0,.78);color:#fff;font:inherit;font-weight:500;cursor:default}
+  .twk-btn:hover{background:rgba(0,0,0,.88)}
+  .twk-btn.secondary{background:rgba(0,0,0,.06);color:inherit}
+  .twk-btn.secondary:hover{background:rgba(0,0,0,.1)}
+
+  .twk-swatch{appearance:none;-webkit-appearance:none;width:56px;height:22px;
+    border:.5px solid rgba(0,0,0,.1);border-radius:6px;padding:0;cursor:default;
+    background:transparent;flex-shrink:0}
+  .twk-swatch::-webkit-color-swatch-wrapper{padding:0}
+  .twk-swatch::-webkit-color-swatch{border:0;border-radius:5.5px}
+  .twk-swatch::-moz-color-swatch{border:0;border-radius:5.5px}
+`;
+
+// ── useTweaks ───────────────────────────────────────────────────────────────
+// Single source of truth for tweak values. setTweak persists via the host
+// (__edit_mode_set_keys → host rewrites the EDITMODE block on disk).
+function useTweaks(defaults) {
+  const [values, setValues] = React.useState(defaults);
+  // Accepts either setTweak('key', value) or setTweak({ key: value, ... }) so a
+  // useState-style call doesn't write a "[object Object]" key into the persisted
+  // JSON block.
+  const setTweak = React.useCallback((keyOrEdits, val) => {
+    const edits = typeof keyOrEdits === 'object' && keyOrEdits !== null
+      ? keyOrEdits : { [keyOrEdits]: val };
+    setValues((prev) => ({ ...prev, ...edits }));
+    window.parent.postMessage({ type: '__edit_mode_set_keys', edits }, '*');
+  }, []);
+  return [values, setTweak];
+}
+
+// ── TweaksPanel ─────────────────────────────────────────────────────────────
+// Floating shell. Registers the protocol listener BEFORE announcing
+// availability — if the announce ran first, the host's activate could land
+// before our handler exists and the toolbar toggle would silently no-op.
+// The close button posts __edit_mode_dismissed so the host's toolbar toggle
+// flips off in lockstep; the host echoes __deactivate_edit_mode back which
+// is what actually hides the panel.
+function TweaksPanel({ title = 'Tweaks', children }) {
+  const [open, setOpen] = React.useState(false);
+  const dragRef = React.useRef(null);
+  const offsetRef = React.useRef({ x: 16, y: 16 });
+  const PAD = 16;
+
+  const clampToViewport = React.useCallback(() => {
+    const panel = dragRef.current;
+    if (!panel) return;
+    const w = panel.offsetWidth, h = panel.offsetHeight;
+    const maxRight = Math.max(PAD, window.innerWidth - w - PAD);
+    const maxBottom = Math.max(PAD, window.innerHeight - h - PAD);
+    offsetRef.current = {
+      x: Math.min(maxRight, Math.max(PAD, offsetRef.current.x)),
+      y: Math.min(maxBottom, Math.max(PAD, offsetRef.current.y)),
+    };
+    panel.style.right = offsetRef.current.x + 'px';
+    panel.style.bottom = offsetRef.current.y + 'px';
+  }, []);
+
+  React.useEffect(() => {
+    if (!open) return;
+    clampToViewport();
+    if (typeof ResizeObserver === 'undefined') {
+      window.addEventListener('resize', clampToViewport);
+      return () => window.removeEventListener('resize', clampToViewport);
+    }
+    const ro = new ResizeObserver(clampToViewport);
+    ro.observe(document.documentElement);
+    return () => ro.disconnect();
+  }, [open, clampToViewport]);
+
+  React.useEffect(() => {
+    const onMsg = (e) => {
+      const t = e?.data?.type;
+      if (t === '__activate_edit_mode') setOpen(true);
+      else if (t === '__deactivate_edit_mode') setOpen(false);
+    };
+    window.addEventListener('message', onMsg);
+    window.parent.postMessage({ type: '__edit_mode_available' }, '*');
+    return () => window.removeEventListener('message', onMsg);
+  }, []);
+
+  const dismiss = () => {
+    setOpen(false);
+    window.parent.postMessage({ type: '__edit_mode_dismissed' }, '*');
+  };
+
+  const onDragStart = (e) => {
+    const panel = dragRef.current;
+    if (!panel) return;
+    const r = panel.getBoundingClientRect();
+    const sx = e.clientX, sy = e.clientY;
+    const startRight = window.innerWidth - r.right;
+    const startBottom = window.innerHeight - r.bottom;
+    const move = (ev) => {
+      offsetRef.current = {
+        x: startRight - (ev.clientX - sx),
+        y: startBottom - (ev.clientY - sy),
+      };
+      clampToViewport();
+    };
+    const up = () => {
+      window.removeEventListener('mousemove', move);
+      window.removeEventListener('mouseup', up);
+    };
+    window.addEventListener('mousemove', move);
+    window.addEventListener('mouseup', up);
+  };
+
+  if (!open) return null;
+  return (
+    <>
+      <style>{__TWEAKS_STYLE}</style>
+      <div ref={dragRef} className="twk-panel"
+           style={{ right: offsetRef.current.x, bottom: offsetRef.current.y }}>
+        <div className="twk-hd" onMouseDown={onDragStart}>
+          <b>{title}</b>
+          <button className="twk-x" aria-label="Close tweaks"
+                  onMouseDown={(e) => e.stopPropagation()}
+                  onClick={dismiss}>✕</button>
+        </div>
+        <div className="twk-body">{children}</div>
+      </div>
+    </>
+  );
+}
+
+// ── Layout helpers ──────────────────────────────────────────────────────────
+
+function TweakSection({ label, children }) {
+  return (
+    <>
+      <div className="twk-sect">{label}</div>
+      {children}
+    </>
+  );
+}
+
+function TweakRow({ label, value, children, inline = false }) {
+  return (
+    <div className={inline ? 'twk-row twk-row-h' : 'twk-row'}>
+      <div className="twk-lbl">
+        <span>{label}</span>
+        {value != null && <span className="twk-val">{value}</span>}
+      </div>
+      {children}
+    </div>
+  );
+}
+
+// ── Controls ────────────────────────────────────────────────────────────────
+
+function TweakSlider({ label, value, min = 0, max = 100, step = 1, unit = '', onChange }) {
+  return (
+    <TweakRow label={label} value={`${value}${unit}`}>
+      <input type="range" className="twk-slider" min={min} max={max} step={step}
+             value={value} onChange={(e) => onChange(Number(e.target.value))} />
+    </TweakRow>
+  );
+}
+
+function TweakToggle({ label, value, onChange }) {
+  return (
+    <div className="twk-row twk-row-h">
+      <div className="twk-lbl"><span>{label}</span></div>
+      <button type="button" className="twk-toggle" data-on={value ? '1' : '0'}
+              role="switch" aria-checked={!!value}
+              onClick={() => onChange(!value)}><i /></button>
+    </div>
+  );
+}
+
+function TweakRadio({ label, value, options, onChange }) {
+  const trackRef = React.useRef(null);
+  const [dragging, setDragging] = React.useState(false);
+  const opts = options.map((o) => (typeof o === 'object' ? o : { value: o, label: o }));
+  const idx = Math.max(0, opts.findIndex((o) => o.value === value));
+  const n = opts.length;
+
+  // The active value is read by pointer-move handlers attached for the lifetime
+  // of a drag — ref it so a stale closure doesn't fire onChange for every move.
+  const valueRef = React.useRef(value);
+  valueRef.current = value;
+
+  const segAt = (clientX) => {
+    const r = trackRef.current.getBoundingClientRect();
+    const inner = r.width - 4;
+    const i = Math.floor(((clientX - r.left - 2) / inner) * n);
+    return opts[Math.max(0, Math.min(n - 1, i))].value;
+  };
+
+  const onPointerDown = (e) => {
+    setDragging(true);
+    const v0 = segAt(e.clientX);
+    if (v0 !== valueRef.current) onChange(v0);
+    const move = (ev) => {
+      if (!trackRef.current) return;
+      const v = segAt(ev.clientX);
+      if (v !== valueRef.current) onChange(v);
+    };
+    const up = () => {
+      setDragging(false);
+      window.removeEventListener('pointermove', move);
+      window.removeEventListener('pointerup', up);
+    };
+    window.addEventListener('pointermove', move);
+    window.addEventListener('pointerup', up);
+  };
+
+  return (
+    <TweakRow label={label}>
+      <div ref={trackRef} role="radiogroup" onPointerDown={onPointerDown}
+           className={dragging ? 'twk-seg dragging' : 'twk-seg'}>
+        <div className="twk-seg-thumb"
+             style={{ left: `calc(2px + ${idx} * (100% - 4px) / ${n})`,
+                      width: `calc((100% - 4px) / ${n})` }} />
+        {opts.map((o) => (
+          <button key={o.value} type="button" role="radio" aria-checked={o.value === value}>
+            {o.label}
+          </button>
+        ))}
+      </div>
+    </TweakRow>
+  );
+}
+
+function TweakSelect({ label, value, options, onChange }) {
+  return (
+    <TweakRow label={label}>
+      <select className="twk-field" value={value} onChange={(e) => onChange(e.target.value)}>
+        {options.map((o) => {
+          const v = typeof o === 'object' ? o.value : o;
+          const l = typeof o === 'object' ? o.label : o;
+          return <option key={v} value={v}>{l}</option>;
+        })}
+      </select>
+    </TweakRow>
+  );
+}
+
+function TweakText({ label, value, placeholder, onChange }) {
+  return (
+    <TweakRow label={label}>
+      <input className="twk-field" type="text" value={value} placeholder={placeholder}
+             onChange={(e) => onChange(e.target.value)} />
+    </TweakRow>
+  );
+}
+
+function TweakNumber({ label, value, min, max, step = 1, unit = '', onChange }) {
+  const clamp = (n) => {
+    if (min != null && n < min) return min;
+    if (max != null && n > max) return max;
+    return n;
+  };
+  const startRef = React.useRef({ x: 0, val: 0 });
+  const onScrubStart = (e) => {
+    e.preventDefault();
+    startRef.current = { x: e.clientX, val: value };
+    const decimals = (String(step).split('.')[1] || '').length;
+    const move = (ev) => {
+      const dx = ev.clientX - startRef.current.x;
+      const raw = startRef.current.val + dx * step;
+      const snapped = Math.round(raw / step) * step;
+      onChange(clamp(Number(snapped.toFixed(decimals))));
+    };
+    const up = () => {
+      window.removeEventListener('pointermove', move);
+      window.removeEventListener('pointerup', up);
+    };
+    window.addEventListener('pointermove', move);
+    window.addEventListener('pointerup', up);
+  };
+  return (
+    <div className="twk-num">
+      <span className="twk-num-lbl" onPointerDown={onScrubStart}>{label}</span>
+      <input type="number" value={value} min={min} max={max} step={step}
+             onChange={(e) => onChange(clamp(Number(e.target.value)))} />
+      {unit && <span className="twk-num-unit">{unit}</span>}
+    </div>
+  );
+}
+
+function TweakColor({ label, value, onChange }) {
+  return (
+    <div className="twk-row twk-row-h">
+      <div className="twk-lbl"><span>{label}</span></div>
+      <input type="color" className="twk-swatch" value={value}
+             onChange={(e) => onChange(e.target.value)} />
+    </div>
+  );
+}
+
+function TweakButton({ label, onClick, secondary = false }) {
+  return (
+    <button type="button" className={secondary ? 'twk-btn secondary' : 'twk-btn'}
+            onClick={onClick}>{label}</button>
+  );
+}
+
+Object.assign(window, {
+  useTweaks, TweaksPanel, TweakSection, TweakRow,
+  TweakSlider, TweakToggle, TweakRadio, TweakSelect,
+  TweakText, TweakNumber, TweakColor, TweakButton,
+});
+
+
+// MovArt Pilates — Variation 1: Clean & Minimalista
+// Lots of whitespace, sage as primary, large quiet typography.
+
+const v1Styles = {
+  root: {
+    width: 1280,
+    background: 'var(--mv-bg, #FAF9F6)',
+    color: 'var(--mv-ink, #1B1820)',
+    fontFamily: 'var(--mv-sans, "Inter", "Helvetica Neue", system-ui, sans-serif)',
+    overflow: 'hidden',
+  },
+  navbar: {
+    display: 'flex', alignItems: 'center', justifyContent: 'space-between',
+    padding: '28px 64px',
+    borderBottom: '1px solid var(--mv-line, var(--mv-fg-8))',
+  },
+  navLinks: {
+    display: 'flex', gap: 36, fontSize: 14, letterSpacing: '0.02em',
+    color: 'var(--mv-ink-soft, var(--mv-fg-70))',
+  },
+};
+
+function V1Nav({ accent }) {
+  return (
+    <header style={v1Styles.navbar}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
+        <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTIwMCIgaGVpZ2h0PSIxMzY5IiB2aWV3Qm94PSIwIDAgMTIwMCAxMzY5IiBmaWxsPSJub25lIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPgo8ZyBmaWx0ZXI9InVybCgjZmlsdGVyMF9pXzEzMV81KSI+CjxwYXRoIGQ9Ik0xMjAwIDM5NC42NTJMMTA4NC41MiAyNTkuOTI3QzEwMzcuNCAyOTkuNjg3IDg4OS44MjMgNDIxLjQzMyA4NDIuNjkyIDQ2MS4wMjlDODI5LjY1MyA0MzQuNTc3IDgwNi4yNTQgMzk0LjgxNyA3NjUuNjQgMzU2LjY5OUM3NDYuOTIzIDMzOC45NTUgNzA3LjE0MyAzMDEuODIzIDY0My4zMDEgMjgwLjNDNjM0LjYwOCAyNzcuMzQzIDU1NS4wNTQgMjUyLjA0IDQ2NC45NjcgMjcyLjA4NUMzNzAuMzY5IDI5Mi45NTEgMjg3LjQ3MyAzNjEuOTU3IDIxOC43ODIgNDc2Ljk2NkMxNTcuMjc1IDU3OS45OCAxMTkuODM3IDY3My42MzMgODkuNTgzOCA4MDAuMTQyQzQ2LjQ2MjUgOTgwLjA0OSAxNi41NDU5IDExNjguMTcgMC42NjgwOSAxMzU5LjI1TDAgMTM2OC4xM0wxNzMuOTg3IDEzNjcuNDdMMTc0LjgyMSAxMzYwLjI0QzE5NC41NDIgMTE4NS4xIDIyMS40NTUgMTAxMS4xIDI1NC44NzggODQzLjM1N0MyNTkuNTYxIDgxOS42OTggMjg3LjMwNyA2OTQuNDk4IDM2Ni4zNTkgNTYyLjA3NUM0MTAuMTQ5IDQ4OC43OTYgNDU1Ljk0MyA0NDYuMjQyIDUwMi41NzEgNDM2LjA1NkM1NDQuMTkgNDI2Ljg1NSA1ODQuMTM2IDQzOC4xOTIgNTg4LjE0NSA0MzkuNTA2QzU4OS45ODQgNDQwLjE2NCA1OTEuNjUzIDQ0MC44MjEgNTkzLjMyNiA0NDEuNDc4QzYzMS45MzUgNDU2LjU5MyA2NTguODQyIDQ4OS45NDYgNjY1LjE5MyA1MzAuODU3QzY3MS43MSA1NzMuMDgyIDY1NS41IDYxNC4xNTQgNjIxLjkwNiA2NDAuNzczQzU5NS4zMzEgNjYxLjgwNCA1NjkuNDI5IDY4NC4xNDkgNTQ0Ljg1OSA3MDcuMzE2QzQzNS43MTkgODA5LjUwOCAzNzUuMDUyIDkxMC4zODYgMzU5LjE3NCAxMDE1LjU0QzM0OC45OCAxMDgzLjM5IDM2MS44NDcgMTE1Ny4zMyAzOTQuNzc0IDEyMTguNjFDNDMyLjIxMiAxMjg4LjI4IDQ5MS43MDggMTMzNi45MSA1NjIuNDA0IDEzNTUuNjRDNTgzLjk2NSAxMzYxLjM5IDYwNi42OTYgMTM2NC4xOCA2MjguNzU5IDEzNjQuMDJDNjc5LjczNCAxMzYzLjg1IDczMS41NDggMTM0OC41OCA3NzguNjc5IDEzMTkuODJDODM4Ljg0OCAxMjgzLjE4IDg4Ny40ODIgMTIyNy42NSA5MTUuNTU5IDExNjMuNzRDOTQwLjI5NSAxMTA3LjcxIDk1My4xNjMgMTA1My42NiA5NTYuMzM4IDk5My42OUM5NTcuMzQ0IDk3My4xNTEgOTYwLjAxNyA5MTUuODA5IDk0Mi42MzcgODA5LjE4MkM5MzUuNDUyIDc2NS4xNSA5MjQuMDg2IDcwNy42NDIgOTA1LjM2NCA2NDAuNzczQzk3MC4yMTIgNTg2LjIyNiAxMTM1LjE2IDQ0OS42OTMgMTIwMCAzOTUuMTQ1VjM5NC42NTJaTTc1OC42MiAxMDk2LjU0QzczMi41NDggMTE1NS41MiA2NjUuMzU5IDEyMDguNDMgNjA2Ljg2MiAxMTkyLjk4QzU2MC41NzEgMTE4MC42NiA1MTYuOTQ3IDExMTQuNzcgNTI4LjMxMyAxMDM5Ljg1QzUzOC4zNDIgOTczLjE1MSA1ODIuNDYzIDkwMy45NzkgNjYyLjg1NyA4MjguNTY3QzY5Mi45MzkgODAwLjMwNyA3MjUuMTk3IDc3My41MjggNzU4Ljk1NyA3NDguNzJDNzY1LjQ3NCA3ODIuMDcxIDc3MC4xNTIgODExLjk3MSA3NzMuNDk4IDgzNC4zMTZDNzkzLjU1MSA5NjMuNjE5IDc5MC4wNDQgMTAyNC45IDc1OC40NTUgMTA5Ni41NEg3NTguNjJaIiBmaWxsPSIjN0JCRUE2Ij48L3BhdGg+CjwvZz4KPGcgZmlsdGVyPSJ1cmwoI2ZpbHRlcjFfaV8xMzFfNSkiPgo8cGF0aCBkPSJNODQyLjY4NSAyNjUuMTc5QzkxNy4xNzUgMjY1LjE3OSA5NzcuNTYgMjA1LjgxNyA5NzcuNTYgMTMyLjU5Qzk3Ny41NiA1OS4zNjIyIDkxNy4xNzUgMCA4NDIuNjg1IDBDNzY4LjE5NSAwIDcwNy44MDQgNTkuMzYyMiA3MDcuODA0IDEzMi41OUM3MDcuODA0IDIwNS44MTcgNzY4LjE5NSAyNjUuMTc5IDg0Mi42ODUgMjY1LjE3OVoiIGZpbGw9IiM3QkJFQTYiPjwvcGF0aD4KPC9nPgo8ZGVmcz4KPGZpbHRlciBpZD0iZmlsdGVyMF9pXzEzMV81IiB4PSIwIiB5PSIyNTkuOTI3IiB3aWR0aD0iMTIwNCIgaGVpZ2h0PSIxMTEyLjIiIGZpbHRlclVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgY29sb3ItaW50ZXJwb2xhdGlvbi1maWx0ZXJzPSJzUkdCIj4KPGZlRmxvb2QgZmxvb2Qtb3BhY2l0eT0iMCIgcmVzdWx0PSJCYWNrZ3JvdW5kSW1hZ2VGaXgiPjwvZmVGbG9vZD4KPGZlQmxlbmQgbW9kZT0ibm9ybWFsIiBpbj0iU291cmNlR3JhcGhpYyIgaW4yPSJCYWNrZ3JvdW5kSW1hZ2VGaXgiIHJlc3VsdD0ic2hhcGUiPjwvZmVCbGVuZD4KPGZlQ29sb3JNYXRyaXggaW49IlNvdXJjZUFscGhhIiB0eXBlPSJtYXRyaXgiIHZhbHVlcz0iMCAwIDAgMCAwIDAgMCAwIDAgMCAwIDAgMCAwIDAgMCAwIDAgMTI3IDAiIHJlc3VsdD0iaGFyZEFscGhhIj48L2ZlQ29sb3JNYXRyaXg+CjxmZU9mZnNldCBkeD0iOSIgZHk9IjEyIj48L2ZlT2Zmc2V0Pgo8ZmVHYXVzc2lhbkJsdXIgc3RkRGV2aWF0aW9uPSIyIj48L2ZlR2F1c3NpYW5CbHVyPgo8ZmVDb21wb3NpdGUgaW4yPSJoYXJkQWxwaGEiIG9wZXJhdG9yPSJhcml0aG1ldGljIiBrMj0iLTEiIGszPSIxIj48L2ZlQ29tcG9zaXRlPgo8ZmVDb2xvck1hdHJpeCB0eXBlPSJtYXRyaXgiIHZhbHVlcz0iMCAwIDAgMCAwIDAgMCAwIDAgMCAwIDAgMCAwIDAgMCAwIDAgMC4yNSAwIj48L2ZlQ29sb3JNYXRyaXg+CjxmZUJsZW5kIG1vZGU9Im5vcm1hbCIgaW4yPSJzaGFwZSIgcmVzdWx0PSJlZmZlY3QxX2lubmVyU2hhZG93XzEzMV81Ij48L2ZlQmxlbmQ+CjwvZmlsdGVyPgo8ZmlsdGVyIGlkPSJmaWx0ZXIxX2lfMTMxXzUiIHg9IjcwNy44MDQiIHk9IjAiIHdpZHRoPSIyNzMuNzU2IiBoZWlnaHQ9IjI2OS4xNzkiIGZpbHRlclVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgY29sb3ItaW50ZXJwb2xhdGlvbi1maWx0ZXJzPSJzUkdCIj4KPGZlRmxvb2QgZmxvb2Qtb3BhY2l0eT0iMCIgcmVzdWx0PSJCYWNrZ3JvdW5kSW1hZ2VGaXgiPjwvZmVGbG9vZD4KPGZlQmxlbmQgbW9kZT0ibm9ybWFsIiBpbj0iU291cmNlR3JhcGhpYyIgaW4yPSJCYWNrZ3JvdW5kSW1hZ2VGaXgiIHJlc3VsdD0ic2hhcGUiPjwvZmVCbGVuZD4KPGZlQ29sb3JNYXRyaXggaW49IlNvdXJjZUFscGhhIiB0eXBlPSJtYXRyaXgiIHZhbHVlcz0iMCAwIDAgMCAwIDAgMCAwIDAgMCAwIDAgMCAwIDAgMCAwIDAgMTI3IDAiIHJlc3VsdD0iaGFyZEFscGhhIj48L2ZlQ29sb3JNYXRyaXg+CjxmZU9mZnNldCBkeD0iOSIgZHk9IjEyIj48L2ZlT2Zmc2V0Pgo8ZmVHYXVzc2lhbkJsdXIgc3RkRGV2aWF0aW9uPSIyIj48L2ZlR2F1c3NpYW5CbHVyPgo8ZmVDb21wb3NpdGUgaW4yPSJoYXJkQWxwaGEiIG9wZXJhdG9yPSJhcml0aG1ldGljIiBrMj0iLTEiIGszPSIxIj48L2ZlQ29tcG9zaXRlPgo8ZmVDb2xvck1hdHJpeCB0eXBlPSJtYXRyaXgiIHZhbHVlcz0iMCAwIDAgMCAwIDAgMCAwIDAgMCAwIDAgMCAwIDAgMCAwIDAgMC4yNSAwIj48L2ZlQ29sb3JNYXRyaXg+CjxmZUJsZW5kIG1vZGU9Im5vcm1hbCIgaW4yPSJzaGFwZSIgcmVzdWx0PSJlZmZlY3QxX2lubmVyU2hhZG93XzEzMV81Ij48L2ZlQmxlbmQ+CjwvZmlsdGVyPgo8L2RlZnM+Cjwvc3ZnPg==" alt="" style={{ width: 28, height: 32 }} />
+        <div style={{ fontSize: 15, fontWeight: 500, letterSpacing: '0.18em', textTransform: 'uppercase' }}>
+          MovArt <span style={{ color: accent, fontWeight: 400 }}>Pilates</span>
+        </div>
+      </div>
+      <nav style={v1Styles.navLinks}>
+        <a href="sobre.html">Sobre</a><a href="modalidades.html">Modalidades</a><a href="equipe.html">Equipe</a><a href="estudio.html">Estúdio</a><a href="horarios.html">Horários</a><a href="blog.html">Diário</a><a href="contato.html">Contato</a>
+      </nav>
+      <a href="aula-experimental.html" style={{
+        fontSize: 13, padding: '12px 22px', border: `1px solid ${accent}`,
+        color: accent, borderRadius: 'var(--mv-radius, 999px)', letterSpacing: '0.04em',
+        textDecoration: 'none',
+      }}>Aula experimental →</a>
+    </header>
+  );
+}
+
+function V1Hero({ accent }) {
+  return (
+    <section style={{ padding: '120px 64px 140px', position: 'relative' }}>
+      <div style={{
+        fontSize: 11, letterSpacing: '0.3em', textTransform: 'uppercase',
+        color: 'var(--mv-fg-50)', marginBottom: 40,
+      }}>
+        Estúdio de Pilates · Bragança Paulista
+      </div>
+      <h1 style={{
+        fontFamily: 'var(--mv-display, "Cormorant Garamond", "Playfair Display", Georgia, serif)',
+        fontSize: 124, lineHeight: 0.95, fontWeight: 400, letterSpacing: '-0.02em',
+        margin: 0, maxWidth: 1100,
+      }}>
+        Movimento com<br />
+        <em style={{ color: accent, fontStyle: 'italic', fontWeight: 300 }}>raciocínio clínico.</em>
+      </h1>
+      <div style={{
+        display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between',
+        marginTop: 80, gap: 60,
+      }}>
+        <p style={{
+          fontSize: 18, lineHeight: 1.55, maxWidth: 460, margin: 0,
+          color: 'var(--mv-fg-70)',
+        }}>
+          Atendimento individualizado em aparelhos de Pilates, com foco em postura,
+          performance e reabilitação. Cada aluno, um plano único.
+        </p>
+        <div style={{ display: 'flex', gap: 14 }}>
+          <button style={{
+            background: accent, color: '#fff', border: 'none',
+            padding: '18px 32px', fontSize: 14, letterSpacing: '0.05em',
+            borderRadius: 'var(--mv-radius, 999px)', cursor: 'pointer',
+          }}>Agendar pelo WhatsApp</button>
+          <button style={{
+            background: 'transparent', color: 'var(--mv-ink, #1B1820)',
+            border: '1px solid var(--mv-line, var(--mv-fg-15))',
+            padding: '18px 32px', fontSize: 14, letterSpacing: '0.05em',
+            borderRadius: 'var(--mv-radius, 999px)', cursor: 'pointer',
+          }}>Conhecer o estúdio</button>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function V1HeroImage() {
+  return (
+    <section style={{ padding: '0 64px 120px' }}>
+      <div className="movart-placeholder" style={{ height: 540, borderRadius: 'calc(var(--mv-radius, 12px) * 1.5)' }}>
+        Foto wide do estúdio · aluna no Reformer · luz natural
+      </div>
+    </section>
+  );
+}
+
+function V1Stats({ accent }) {
+  const stats = [
+    ['08', 'anos de estúdio'],
+    ['1.200+', 'alunos atendidos'],
+    ['5', 'aparelhos completos'],
+    ['1:1', 'instrutor por aluno'],
+  ];
+  return (
+    <section style={{ padding: '0 64px 140px' }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 0,
+        borderTop: '1px solid var(--mv-line, var(--mv-fg-8))',
+      }}>
+        {stats.map(([n, l], i) => (
+          <div key={i} style={{
+            padding: '40px 24px 0',
+            borderRight: i < 3 ? '1px solid var(--mv-line, var(--mv-fg-8))' : 'none',
+          }}>
+            <div style={{
+              fontFamily: 'var(--mv-display, "Cormorant Garamond", serif)',
+              fontSize: 64, fontWeight: 400, color: accent, lineHeight: 1,
+            }}>{n}</div>
+            <div style={{ fontSize: 13, color: 'var(--mv-fg-60)', marginTop: 12, letterSpacing: '0.02em' }}>{l}</div>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function V1Modalidades({ accent }) {
+  const items = [
+    ['01', 'Pilates em Aparelho', 'Reformer, Cadillac, Chair e Barrel — sessões individuais com plano clínico personalizado.'],
+    ['02', 'Reabilitação', 'Trabalho conjunto com fisioterapia para retorno seguro ao movimento.'],
+    ['03', 'Dores na Coluna', 'Protocolos específicos para coluna cervical, torácica e lombar.'],
+    ['04', 'Gestantes', 'Acompanhamento por trimestre, com foco em respiração, força e preparo para o parto.'],
+    ['05', 'Performance', 'Pilates aplicado para atletas e praticantes de outras modalidades esportivas.'],
+    ['06', 'Atendimento Individual', 'Sempre 1 aluno por instrutor. Sem turmas, sem improviso.'],
+  ];
+  return (
+    <section style={{ padding: '0 64px 160px' }}>
+      <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', marginBottom: 64 }}>
+        <h2 style={{
+          fontFamily: 'var(--mv-display, "Cormorant Garamond", serif)', fontSize: 72, fontWeight: 400,
+          margin: 0, letterSpacing: '-0.01em',
+        }}>Modalidades</h2>
+        <div style={{ fontSize: 12, letterSpacing: '0.2em', textTransform: 'uppercase', color: 'var(--mv-fg-50)' }}>
+          09 modalidades · todas individuais
+        </div>
+      </div>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 0 }}>
+        {items.map(([n, t, d], i) => (
+          <div key={i} style={{
+            padding: '36px 28px 36px 0',
+            borderTop: '1px solid var(--mv-line, var(--mv-fg-10))',
+            borderBottom: i >= items.length - 3 ? '1px solid var(--mv-line, var(--mv-fg-10))' : 'none',
+          }}>
+            <div style={{ fontSize: 11, color: accent, letterSpacing: '0.2em', marginBottom: 18 }}>{n}</div>
+            <div style={{
+              fontFamily: 'var(--mv-display, "Cormorant Garamond", serif)',
+              fontSize: 28, lineHeight: 1.15, marginBottom: 14,
+            }}>{t}</div>
+            <p style={{ fontSize: 14, lineHeight: 1.6, color: 'var(--mv-fg-65)', margin: 0 }}>{d}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function V1Filosofia({ accent }) {
+  return (
+    <section style={{ background: 'var(--mv-band, #F2F1EE)', padding: '140px 64px' }}>
+      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1.2fr', gap: 80, alignItems: 'center' }}>
+        <div className="movart-placeholder" style={{ height: 580, borderRadius: 'var(--mv-radius, 12px)' }}>
+          Retrato da fundadora · ambiente do estúdio
+        </div>
+        <div>
+          <div style={{ fontSize: 11, letterSpacing: '0.3em', textTransform: 'uppercase', color: accent, marginBottom: 24 }}>
+            A nossa filosofia
+          </div>
+          <h2 style={{
+            fontFamily: 'var(--mv-display, "Cormorant Garamond", serif)',
+            fontSize: 56, lineHeight: 1.1, fontWeight: 400, margin: '0 0 40px',
+          }}>
+            Cada corpo é um<br />estudo de caso.
+          </h2>
+          <p style={{ fontSize: 17, lineHeight: 1.7, color: 'var(--mv-fg-75)', margin: '0 0 24px' }}>
+            Trabalhamos com raciocínio clínico aplicado ao Pilates. Antes de qualquer
+            sequência, há uma avaliação. Antes de qualquer carga, há escuta.
+          </p>
+          <p style={{ fontSize: 17, lineHeight: 1.7, color: 'var(--mv-fg-75)', margin: 0 }}>
+            O resultado não é uma aula bonita — é um corpo que entende o próprio movimento.
+          </p>
+          <div style={{ marginTop: 48, fontFamily: 'var(--mv-display, "Cormorant Garamond", serif)', fontSize: 22, fontStyle: 'italic', color: accent }}>
+            — Equipe MovArt
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function V1Equipe() {
+  const team = [
+    ['Fundadora', 'Fisioterapeuta · Pilates clínico'],
+    ['Instrutora Sênior', 'Especialista em coluna'],
+    ['Instrutora', 'Gestantes · pós-parto'],
+    ['Instrutor', 'Performance · atletas'],
+  ];
+  return (
+    <section style={{ padding: '140px 64px' }}>
+      <h2 style={{
+        fontFamily: 'var(--mv-display, "Cormorant Garamond", serif)',
+        fontSize: 72, fontWeight: 400, margin: '0 0 64px', letterSpacing: '-0.01em',
+      }}>Quem te atende</h2>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 24 }}>
+        {team.map(([role, spec], i) => (
+          <div key={i}>
+            <div className="movart-placeholder" style={{ aspectRatio: '3/4', borderRadius: 'var(--mv-radius, 12px)', marginBottom: 20 }}>
+              Retrato {i + 1}
+            </div>
+            <div style={{ fontSize: 11, letterSpacing: '0.2em', textTransform: 'uppercase', color: 'var(--mv-fg-50)' }}>{role}</div>
+            <div style={{ fontFamily: 'var(--mv-display, "Cormorant Garamond", serif)', fontSize: 24, marginTop: 8, marginBottom: 6 }}>
+              Nome do Profissional
+            </div>
+            <div style={{ fontSize: 14, color: 'var(--mv-fg-65)' }}>{spec}</div>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function V1Galeria() {
+  return (
+    <section style={{ padding: '0 64px 140px' }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(6, 1fr)', gridTemplateRows: '220px 220px', gap: 16 }}>
+        <div className="movart-placeholder" style={{ gridColumn: 'span 3', gridRow: 'span 2', borderRadius: 'var(--mv-radius, 12px)' }}>Estúdio · ampla</div>
+        <div className="movart-placeholder" style={{ gridColumn: 'span 2', borderRadius: 'var(--mv-radius, 12px)' }}>Reformer</div>
+        <div className="movart-placeholder" style={{ gridColumn: 'span 1', borderRadius: 'var(--mv-radius, 12px)' }}>Cadillac</div>
+        <div className="movart-placeholder" style={{ gridColumn: 'span 1', borderRadius: 'var(--mv-radius, 12px)' }}>Chair</div>
+        <div className="movart-placeholder" style={{ gridColumn: 'span 2', borderRadius: 'var(--mv-radius, 12px)' }}>Recepção</div>
+      </div>
+    </section>
+  );
+}
+
+function V1Horarios({ accent }) {
+  const dias = ['Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta', 'Sábado'];
+  return (
+    <section style={{ padding: '140px 64px', background: 'var(--mv-band, #F2F1EE)' }}>
+      <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', marginBottom: 56 }}>
+        <h2 style={{ fontFamily: 'var(--mv-display, "Cormorant Garamond", serif)', fontSize: 72, fontWeight: 400, margin: 0 }}>
+          Horários
+        </h2>
+        <div style={{ fontSize: 13, color: 'var(--mv-fg-60)' }}>06h às 21h · de seg a sáb</div>
+      </div>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(6, 1fr)', borderTop: '1px solid var(--mv-fg-10)' }}>
+        {dias.map((d, i) => (
+          <div key={i} style={{ padding: '28px 20px', borderRight: i < 5 ? '1px solid var(--mv-fg-8)' : 'none' }}>
+            <div style={{ fontSize: 14, fontWeight: 500, marginBottom: 18 }}>{d}</div>
+            {['06:00', '07:00', '08:00', '09:00', '17:00', '18:00', '19:00', '20:00'].slice(0, i === 5 ? 5 : 8).map((h, j) => (
+              <div key={j} style={{
+                fontSize: 13, padding: '8px 0', color: 'var(--mv-fg-70)',
+                borderTop: j > 0 ? '1px dashed var(--mv-fg-8)' : 'none',
+                fontFamily: 'ui-monospace, "JetBrains Mono", monospace',
+              }}>{h}</div>
+            ))}
+          </div>
+        ))}
+      </div>
+      <div style={{ marginTop: 32, fontSize: 13, color: 'var(--mv-fg-55)' }}>
+        * vagas individuais · agendamento pelo WhatsApp
+      </div>
+    </section>
+  );
+}
+
+function V1Depoimentos({ accent }) {
+  const ds = [
+    ['"Saí da minha primeira aula entendendo coisas do meu corpo que eu não sabia há 30 anos."', 'Mariana A.', '2 anos no estúdio'],
+    ['"Voltei a correr sem dor lombar. Em 4 meses."', 'Rafael P.', 'Maratonista'],
+    ['"Foi a única abordagem que respeitou minha gestação sem me tratar como inválida."', 'Carolina S.', 'Gestante · 3º trimestre'],
+  ];
+  return (
+    <section style={{ padding: '140px 64px' }}>
+      <div style={{ fontSize: 11, letterSpacing: '0.3em', textTransform: 'uppercase', color: accent, marginBottom: 24 }}>
+        Depoimentos
+      </div>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 48, marginTop: 32 }}>
+        {ds.map(([q, n, t], i) => (
+          <div key={i}>
+            <div style={{
+              fontFamily: 'var(--mv-display, "Cormorant Garamond", serif)',
+              fontSize: 26, lineHeight: 1.3, fontStyle: 'italic', marginBottom: 28,
+            }}>{q}</div>
+            <div style={{ borderTop: `2px solid ${accent}`, paddingTop: 16 }}>
+              <div style={{ fontSize: 14, fontWeight: 500 }}>{n}</div>
+              <div style={{ fontSize: 13, color: 'var(--mv-fg-55)' }}>{t}</div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function V1Blog() {
+  const posts = [
+    ['Postura', '5 sinais de que sua dor lombar começa no quadril', '6 min'],
+    ['Gestação', 'Pilates no 3º trimestre: o que muda e por quê', '4 min'],
+    ['Performance', 'Por que corredores deveriam fazer Pilates', '7 min'],
+  ];
+  return (
+    <section style={{ padding: '0 64px 140px' }}>
+      <h2 style={{ fontFamily: 'var(--mv-display, "Cormorant Garamond", serif)', fontSize: 56, fontWeight: 400, margin: '0 0 56px' }}>
+        Do nosso diário
+      </h2>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 32 }}>
+        {posts.map(([cat, t, m], i) => (
+          <article key={i}>
+            <div className="movart-placeholder" style={{ aspectRatio: '4/3', borderRadius: 'var(--mv-radius, 12px)', marginBottom: 20 }}>Imagem do post</div>
+            <div style={{ fontSize: 11, letterSpacing: '0.2em', textTransform: 'uppercase', color: 'var(--mv-fg-50)' }}>
+              {cat} · {m} de leitura
+            </div>
+            <h3 style={{ fontFamily: 'var(--mv-display, "Cormorant Garamond", serif)', fontSize: 26, fontWeight: 400, marginTop: 12, lineHeight: 1.2 }}>{t}</h3>
+          </article>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function V1CTA({ accent }) {
+  return (
+    <section style={{
+      background: accent, color: '#fff', padding: '120px 64px',
+      borderRadius: 'calc(var(--mv-radius, 12px) * 2)',
+      margin: '0 32px 32px',
+    }}>
+      <div style={{ fontSize: 11, letterSpacing: '0.3em', textTransform: 'uppercase', opacity: 0.7, marginBottom: 28 }}>
+        Aula experimental
+      </div>
+      <h2 style={{
+        fontFamily: 'var(--mv-display, "Cormorant Garamond", serif)',
+        fontSize: 96, fontWeight: 400, margin: '0 0 48px', lineHeight: 0.95, letterSpacing: '-0.02em',
+      }}>
+        Vem entender<br />o seu corpo.
+      </h2>
+      <div style={{ display: 'flex', gap: 16 }}>
+        <button style={{
+          background: '#fff', color: accent, border: 'none',
+          padding: '20px 36px', fontSize: 15, letterSpacing: '0.04em',
+          borderRadius: 'var(--mv-radius, 999px)', cursor: 'pointer', fontWeight: 500,
+        }}>WhatsApp · (11) 93050-2841</button>
+        <button style={{
+          background: 'transparent', color: '#fff',
+          border: '1px solid rgba(255,255,255,0.4)',
+          padding: '20px 36px', fontSize: 15, letterSpacing: '0.04em',
+          borderRadius: 'var(--mv-radius, 999px)', cursor: 'pointer',
+        }}>Visitar estúdio</button>
+      </div>
+    </section>
+  );
+}
+
+function V1Footer() {
+  return (
+    <footer style={{ padding: '80px 64px 60px', background: 'var(--mv-bg, #FAF9F6)' }}>
+      <div style={{ display: 'grid', gridTemplateColumns: '2fr 1fr 1fr 1fr', gap: 48, marginBottom: 64 }}>
+        <div>
+          <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTIwMCIgaGVpZ2h0PSIxMzY5IiB2aWV3Qm94PSIwIDAgMTIwMCAxMzY5IiBmaWxsPSJub25lIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPgo8ZyBmaWx0ZXI9InVybCgjZmlsdGVyMF9pXzEzMV81KSI+CjxwYXRoIGQ9Ik0xMjAwIDM5NC42NTJMMTA4NC41MiAyNTkuOTI3QzEwMzcuNCAyOTkuNjg3IDg4OS44MjMgNDIxLjQzMyA4NDIuNjkyIDQ2MS4wMjlDODI5LjY1MyA0MzQuNTc3IDgwNi4yNTQgMzk0LjgxNyA3NjUuNjQgMzU2LjY5OUM3NDYuOTIzIDMzOC45NTUgNzA3LjE0MyAzMDEuODIzIDY0My4zMDEgMjgwLjNDNjM0LjYwOCAyNzcuMzQzIDU1NS4wNTQgMjUyLjA0IDQ2NC45NjcgMjcyLjA4NUMzNzAuMzY5IDI5Mi45NTEgMjg3LjQ3MyAzNjEuOTU3IDIxOC43ODIgNDc2Ljk2NkMxNTcuMjc1IDU3OS45OCAxMTkuODM3IDY3My42MzMgODkuNTgzOCA4MDAuMTQyQzQ2LjQ2MjUgOTgwLjA0OSAxNi41NDU5IDExNjguMTcgMC42NjgwOSAxMzU5LjI1TDAgMTM2OC4xM0wxNzMuOTg3IDEzNjcuNDdMMTc0LjgyMSAxMzYwLjI0QzE5NC41NDIgMTE4NS4xIDIyMS40NTUgMTAxMS4xIDI1NC44NzggODQzLjM1N0MyNTkuNTYxIDgxOS42OTggMjg3LjMwNyA2OTQuNDk4IDM2Ni4zNTkgNTYyLjA3NUM0MTAuMTQ5IDQ4OC43OTYgNDU1Ljk0MyA0NDYuMjQyIDUwMi41NzEgNDM2LjA1NkM1NDQuMTkgNDI2Ljg1NSA1ODQuMTM2IDQzOC4xOTIgNTg4LjE0NSA0MzkuNTA2QzU4OS45ODQgNDQwLjE2NCA1OTEuNjUzIDQ0MC44MjEgNTkzLjMyNiA0NDEuNDc4QzYzMS45MzUgNDU2LjU5MyA2NTguODQyIDQ4OS45NDYgNjY1LjE5MyA1MzAuODU3QzY3MS43MSA1NzMuMDgyIDY1NS41IDYxNC4xNTQgNjIxLjkwNiA2NDAuNzczQzU5NS4zMzEgNjYxLjgwNCA1NjkuNDI5IDY4NC4xNDkgNTQ0Ljg1OSA3MDcuMzE2QzQzNS43MTkgODA5LjUwOCAzNzUuMDUyIDkxMC4zODYgMzU5LjE3NCAxMDE1LjU0QzM0OC45OCAxMDgzLjM5IDM2MS44NDcgMTE1Ny4zMyAzOTQuNzc0IDEyMTguNjFDNDMyLjIxMiAxMjg4LjI4IDQ5MS43MDggMTMzNi45MSA1NjIuNDA0IDEzNTUuNjRDNTgzLjk2NSAxMzYxLjM5IDYwNi42OTYgMTM2NC4xOCA2MjguNzU5IDEzNjQuMDJDNjc5LjczNCAxMzYzLjg1IDczMS41NDggMTM0OC41OCA3NzguNjc5IDEzMTkuODJDODM4Ljg0OCAxMjgzLjE4IDg4Ny40ODIgMTIyNy42NSA5MTUuNTU5IDExNjMuNzRDOTQwLjI5NSAxMTA3LjcxIDk1My4xNjMgMTA1My42NiA5NTYuMzM4IDk5My42OUM5NTcuMzQ0IDk3My4xNTEgOTYwLjAxNyA5MTUuODA5IDk0Mi42MzcgODA5LjE4MkM5MzUuNDUyIDc2NS4xNSA5MjQuMDg2IDcwNy42NDIgOTA1LjM2NCA2NDAuNzczQzk3MC4yMTIgNTg2LjIyNiAxMTM1LjE2IDQ0OS42OTMgMTIwMCAzOTUuMTQ1VjM5NC42NTJaTTc1OC42MiAxMDk2LjU0QzczMi41NDggMTE1NS41MiA2NjUuMzU5IDEyMDguNDMgNjA2Ljg2MiAxMTkyLjk4QzU2MC41NzEgMTE4MC42NiA1MTYuOTQ3IDExMTQuNzcgNTI4LjMxMyAxMDM5Ljg1QzUzOC4zNDIgOTczLjE1MSA1ODIuNDYzIDkwMy45NzkgNjYyLjg1NyA4MjguNTY3QzY5Mi45MzkgODAwLjMwNyA3MjUuMTk3IDc3My41MjggNzU4Ljk1NyA3NDguNzJDNzY1LjQ3NCA3ODIuMDcxIDc3MC4xNTIgODExLjk3MSA3NzMuNDk4IDgzNC4zMTZDNzkzLjU1MSA5NjMuNjE5IDc5MC4wNDQgMTAyNC45IDc1OC40NTUgMTA5Ni41NEg3NTguNjJaIiBmaWxsPSIjN0JCRUE2Ij48L3BhdGg+CjwvZz4KPGcgZmlsdGVyPSJ1cmwoI2ZpbHRlcjFfaV8xMzFfNSkiPgo8cGF0aCBkPSJNODQyLjY4NSAyNjUuMTc5QzkxNy4xNzUgMjY1LjE3OSA5NzcuNTYgMjA1LjgxNyA5NzcuNTYgMTMyLjU5Qzk3Ny41NiA1OS4zNjIyIDkxNy4xNzUgMCA4NDIuNjg1IDBDNzY4LjE5NSAwIDcwNy44MDQgNTkuMzYyMiA3MDcuODA0IDEzMi41OUM3MDcuODA0IDIwNS44MTcgNzY4LjE5NSAyNjUuMTc5IDg0Mi42ODUgMjY1LjE3OVoiIGZpbGw9IiM3QkJFQTYiPjwvcGF0aD4KPC9nPgo8ZGVmcz4KPGZpbHRlciBpZD0iZmlsdGVyMF9pXzEzMV81IiB4PSIwIiB5PSIyNTkuOTI3IiB3aWR0aD0iMTIwNCIgaGVpZ2h0PSIxMTEyLjIiIGZpbHRlclVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgY29sb3ItaW50ZXJwb2xhdGlvbi1maWx0ZXJzPSJzUkdCIj4KPGZlRmxvb2QgZmxvb2Qtb3BhY2l0eT0iMCIgcmVzdWx0PSJCYWNrZ3JvdW5kSW1hZ2VGaXgiPjwvZmVGbG9vZD4KPGZlQmxlbmQgbW9kZT0ibm9ybWFsIiBpbj0iU291cmNlR3JhcGhpYyIgaW4yPSJCYWNrZ3JvdW5kSW1hZ2VGaXgiIHJlc3VsdD0ic2hhcGUiPjwvZmVCbGVuZD4KPGZlQ29sb3JNYXRyaXggaW49IlNvdXJjZUFscGhhIiB0eXBlPSJtYXRyaXgiIHZhbHVlcz0iMCAwIDAgMCAwIDAgMCAwIDAgMCAwIDAgMCAwIDAgMCAwIDAgMTI3IDAiIHJlc3VsdD0iaGFyZEFscGhhIj48L2ZlQ29sb3JNYXRyaXg+CjxmZU9mZnNldCBkeD0iOSIgZHk9IjEyIj48L2ZlT2Zmc2V0Pgo8ZmVHYXVzc2lhbkJsdXIgc3RkRGV2aWF0aW9uPSIyIj48L2ZlR2F1c3NpYW5CbHVyPgo8ZmVDb21wb3NpdGUgaW4yPSJoYXJkQWxwaGEiIG9wZXJhdG9yPSJhcml0aG1ldGljIiBrMj0iLTEiIGszPSIxIj48L2ZlQ29tcG9zaXRlPgo8ZmVDb2xvck1hdHJpeCB0eXBlPSJtYXRyaXgiIHZhbHVlcz0iMCAwIDAgMCAwIDAgMCAwIDAgMCAwIDAgMCAwIDAgMCAwIDAgMC4yNSAwIj48L2ZlQ29sb3JNYXRyaXg+CjxmZUJsZW5kIG1vZGU9Im5vcm1hbCIgaW4yPSJzaGFwZSIgcmVzdWx0PSJlZmZlY3QxX2lubmVyU2hhZG93XzEzMV81Ij48L2ZlQmxlbmQ+CjwvZmlsdGVyPgo8ZmlsdGVyIGlkPSJmaWx0ZXIxX2lfMTMxXzUiIHg9IjcwNy44MDQiIHk9IjAiIHdpZHRoPSIyNzMuNzU2IiBoZWlnaHQ9IjI2OS4xNzkiIGZpbHRlclVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgY29sb3ItaW50ZXJwb2xhdGlvbi1maWx0ZXJzPSJzUkdCIj4KPGZlRmxvb2QgZmxvb2Qtb3BhY2l0eT0iMCIgcmVzdWx0PSJCYWNrZ3JvdW5kSW1hZ2VGaXgiPjwvZmVGbG9vZD4KPGZlQmxlbmQgbW9kZT0ibm9ybWFsIiBpbj0iU291cmNlR3JhcGhpYyIgaW4yPSJCYWNrZ3JvdW5kSW1hZ2VGaXgiIHJlc3VsdD0ic2hhcGUiPjwvZmVCbGVuZD4KPGZlQ29sb3JNYXRyaXggaW49IlNvdXJjZUFscGhhIiB0eXBlPSJtYXRyaXgiIHZhbHVlcz0iMCAwIDAgMCAwIDAgMCAwIDAgMCAwIDAgMCAwIDAgMCAwIDAgMTI3IDAiIHJlc3VsdD0iaGFyZEFscGhhIj48L2ZlQ29sb3JNYXRyaXg+CjxmZU9mZnNldCBkeD0iOSIgZHk9IjEyIj48L2ZlT2Zmc2V0Pgo8ZmVHYXVzc2lhbkJsdXIgc3RkRGV2aWF0aW9uPSIyIj48L2ZlR2F1c3NpYW5CbHVyPgo8ZmVDb21wb3NpdGUgaW4yPSJoYXJkQWxwaGEiIG9wZXJhdG9yPSJhcml0aG1ldGljIiBrMj0iLTEiIGszPSIxIj48L2ZlQ29tcG9zaXRlPgo8ZmVDb2xvck1hdHJpeCB0eXBlPSJtYXRyaXgiIHZhbHVlcz0iMCAwIDAgMCAwIDAgMCAwIDAgMCAwIDAgMCAwIDAgMCAwIDAgMC4yNSAwIj48L2ZlQ29sb3JNYXRyaXg+CjxmZUJsZW5kIG1vZGU9Im5vcm1hbCIgaW4yPSJzaGFwZSIgcmVzdWx0PSJlZmZlY3QxX2lubmVyU2hhZG93XzEzMV81Ij48L2ZlQmxlbmQ+CjwvZmlsdGVyPgo8L2RlZnM+Cjwvc3ZnPg==" alt="" style={{ width: 32, height: 36, marginBottom: 24 }} />
+          <div style={{ fontSize: 14, lineHeight: 1.6, color: 'var(--mv-fg-70)', maxWidth: 320 }}>
+            Av. José Gomes da Rocha Leal, 1047 — Sala 01<br />
+            Centro · Bragança Paulista — SP<br />
+            12900-301
+          </div>
+        </div>
+        <FootCol title="Estúdio" items={['Sobre', 'Filosofia', 'Equipe', 'Galeria']} />
+        <FootCol title="Aulas" items={['Modalidades', 'Horários', 'Planos', 'Aula experimental']} />
+        <FootCol title="Contato" items={['(11) 93050-2841', '@movart.pilates', 'Instagram', 'WhatsApp']} />
+      </div>
+      <div style={{
+        display: 'flex', justifyContent: 'space-between', paddingTop: 32,
+        borderTop: '1px solid var(--mv-line, var(--mv-fg-10))',
+        fontSize: 12, color: 'var(--mv-fg-50)',
+      }}>
+        <div>© 2026 MovArt Pilates · Todos os direitos reservados</div>
+        <div>Bragança Paulista · SP</div>
+      </div>
+    </footer>
+  );
+}
+
+function FootCol({ title, items }) {
+  return (
+    <div>
+      <div style={{ fontSize: 11, letterSpacing: '0.2em', textTransform: 'uppercase', color: 'var(--mv-fg-50)', marginBottom: 18 }}>
+        {title}
+      </div>
+      {items.map((i, idx) => (
+        <div key={idx} style={{ fontSize: 14, marginBottom: 10, color: 'var(--mv-fg-80)' }}>{i}</div>
+      ))}
+    </div>
+  );
+}
+
+function VariantOneCleanMin({ accent }) {
+  return (
+    <div style={v1Styles.root}>
+      <V1Nav accent={accent} />
+      <V1Hero accent={accent} />
+      <V1HeroImage />
+      <V1Stats accent={accent} />
+      <V1Modalidades accent={accent} />
+      <V1Filosofia accent={accent} />
+      <V1Equipe />
+      <V1Galeria />
+      <V1Horarios accent={accent} />
+      <V1Depoimentos accent={accent} />
+      <V1Blog />
+      <V1CTA accent={accent} />
+      <V1Footer />
+    </div>
+  );
+}
+
+window.VariantOneCleanMin = VariantOneCleanMin;
+
+
+const TWEAK_DEFAULTS_FINAL = /*EDITMODE-BEGIN*/{
+  "accent": "#84C4AF",
+  "radius": 12,
+  "darkMode": true
+}/*EDITMODE-END*/;
+
+function FinalSite() {
+  const [t, setTweak] = useTweaks(TWEAK_DEFAULTS_FINAL);
+
+  const styleVars = {
+    '--mv-accent': t.accent,
+    '--mv-radius': t.radius + 'px',
+    '--mv-radius-pill': t.radius >= 8 ? '999px' : '4px',
+    background: t.darkMode ? '#16131A' : '#FAF9F6',
+    color: t.darkMode ? '#F2F1EE' : '#1B1820',
+    '--mv-bg': t.darkMode ? '#16131A' : '#FAF9F6',
+    '--mv-band': t.darkMode ? '#1F1B25' : '#F2F1EE',
+    '--mv-ink': t.darkMode ? '#F2F1EE' : '#1B1820',
+    '--mv-ink-soft': t.darkMode ? 'rgba(242,241,238,0.7)' : 'var(--mv-fg-70)',
+    '--mv-line': t.darkMode ? 'rgba(242,241,238,0.10)' : 'var(--mv-fg-10)',
+  };
+
+  React.useEffect(() => {
+    document.body.style.background = t.darkMode ? '#16131A' : '#FAF9F6';
+    // Toggle placeholder color based on theme
+    const id = 'mv-final-theme-style';
+    let el = document.getElementById(id);
+    if (!el) { el = document.createElement('style'); el.id = id; document.head.appendChild(el); }
+    el.textContent = t.darkMode
+      ? `.theme-root .movart-placeholder{background:repeating-linear-gradient(135deg,rgba(132,196,175,.18) 0 8px,rgba(132,196,175,.06) 8px 16px);color:rgba(242,241,238,.55)}`
+      : `.theme-root .movart-placeholder{background:repeating-linear-gradient(135deg,rgba(132,196,175,.10) 0 8px,rgba(132,196,175,.04) 8px 16px);color:var(--mv-fg-45)}`;
+  }, [t.darkMode]);
+
+  return (
+    <React.Fragment>
+      <div className="theme-root" data-mv-mode={t.darkMode ? "dark" : "light"} style={styleVars}>
+        <VariantOneCleanMin accent={t.accent} />
+      </div>
+      <TweaksPanel title="Tweaks · MovArt">
+        <TweakSection label="Cor de destaque" />
+        <TweakColor label="Sage / outro" value={t.accent} onChange={(v) => setTweak('accent', v)} />
+        <div style={{ display:'flex', gap:6, padding:'4px 12px 8px' }}>
+          {[
+            ['#84C4AF','Sage'],
+            ['#7BC8CD','Teal'],
+            ['#8C75BD','Lavanda'],
+            ['#44384F','Aubergine'],
+          ].map(([hex, label]) => (
+            <button key={hex} title={label} onClick={() => setTweak('accent', hex)}
+              style={{
+                width: 22, height: 22, borderRadius: 11, padding: 0,
+                background: hex, cursor: 'pointer',
+                border: t.accent === hex ? '2px solid #fff' : '1px solid rgba(0,0,0,.15)',
+                boxShadow: t.accent === hex ? '0 0 0 1.5px ' + hex : 'none',
+              }} />
+          ))}
+        </div>
+        <TweakSection label="Aparência" />
+        <TweakToggle label="Modo escuro" value={t.darkMode} onChange={(v) => setTweak('darkMode', v)} />
+        <TweakSlider label="Raio dos botões" value={t.radius} min={0} max={24} step={2} unit="px"
+          onChange={(v) => setTweak('radius', v)} />
+      </TweaksPanel>
+    </React.Fragment>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<FinalSite />);
+  </script>
+</body>
+</html>

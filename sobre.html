@@ -1,0 +1,933 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <title>Sobre · MovArt Pilates</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+  <style id="mv-site-css">
+/* MovArt Pilates — site-wide styles
+   Shared across all pages. Locked to the user's choices:
+   - Dark mode default
+   - Sage accent (#84C4AF)
+   - Cormorant Garamond (display) + Inter (body)
+   - Soft 12px radii
+*/
+
+:root {
+  /* Brand palette */
+  --c-sage: #84C4AF;
+  --c-sage-soft: #b8dccd;
+  --c-sage-deep: #5fa68d;
+  --c-teal: #7BC8CD;
+  --c-lavender: #8C75BD;
+  --c-aubergine: #44384F;
+  --c-bone: #F2F1EE;
+  --c-paper: #FAF9F6;
+  --c-ink: #1B1820;
+
+  /* Theme tokens (dark) */
+  --mv-bg: #16131A;
+  --mv-band: #1F1B25;
+  --mv-band-2: #251F2E;
+  --mv-ink: #F2F1EE;
+  --mv-ink-soft: rgba(242, 241, 238, 0.7);
+  --mv-ink-mute: rgba(242, 241, 238, 0.5);
+  --mv-line: rgba(242, 241, 238, 0.10);
+  --mv-line-strong: rgba(242, 241, 238, 0.18);
+  --mv-accent: #84C4AF;
+
+  /* Foreground opacity scale (text on dark bg) */
+  --mv-fg-100: rgba(242, 241, 238, 1);
+  --mv-fg-90: rgba(242, 241, 238, 0.9);
+  --mv-fg-85: rgba(242, 241, 238, 0.85);
+  --mv-fg-75: rgba(242, 241, 238, 0.75);
+  --mv-fg-70: rgba(242, 241, 238, 0.7);
+  --mv-fg-60: rgba(242, 241, 238, 0.6);
+  --mv-fg-55: rgba(242, 241, 238, 0.55);
+  --mv-fg-50: rgba(242, 241, 238, 0.5);
+  --mv-fg-45: rgba(242, 241, 238, 0.45);
+  --mv-fg-40: rgba(242, 241, 238, 0.4);
+  --mv-fg-35: rgba(242, 241, 238, 0.35);
+  --mv-fg-30: rgba(242, 241, 238, 0.3);
+  --mv-fg-25: rgba(242, 241, 238, 0.25);
+
+  /* Type */
+  --mv-display: "Cormorant Garamond", Georgia, serif;
+  --mv-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --mv-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  /* Radii */
+  --mv-radius: 12px;
+  --mv-radius-pill: 999px;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--mv-bg);
+  color: var(--mv-ink);
+  font-family: var(--mv-sans);
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a { color: inherit; text-decoration: none; }
+button { font-family: inherit; }
+
+img, svg { display: block; max-width: 100%; }
+
+::selection { background: var(--mv-accent); color: var(--mv-bg); }
+
+/* ─── Layout primitives ────────────────────── */
+
+.mv-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.mv-container {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+@media (max-width: 720px) {
+  .mv-container { padding: 0 20px; }
+}
+
+.mv-section {
+  padding: 96px 0;
+}
+.mv-section--tight { padding: 64px 0; }
+.mv-section--lg { padding: 128px 0; }
+
+.mv-band-2 { background: var(--mv-band); }
+
+.mv-rule {
+  border: 0;
+  border-top: 1px solid var(--mv-line);
+  margin: 0;
+}
+
+/* ─── Header ───────────────────────────────── */
+
+.mv-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(22, 19, 26, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--mv-line);
+}
+
+.mv-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 76px;
+}
+
+.mv-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  letter-spacing: 0.04em;
+}
+.mv-brand__icon {
+  width: 32px; height: 32px;
+  display: grid; place-items: center;
+}
+.mv-brand__name {
+  font-family: var(--mv-sans);
+  font-weight: 500;
+  font-size: 14px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+.mv-brand__name span {
+  color: var(--mv-ink-mute);
+  font-weight: 400;
+  margin-left: 4px;
+}
+
+.mv-nav {
+  display: flex;
+  gap: 28px;
+  align-items: center;
+}
+.mv-nav a {
+  font-size: 14px;
+  color: var(--mv-fg-75);
+  transition: color .2s;
+}
+.mv-nav a:hover { color: var(--mv-ink); }
+.mv-nav a.is-active { color: var(--mv-accent); }
+
+.mv-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: var(--mv-radius-pill);
+  border: 1px solid var(--mv-accent);
+  color: var(--mv-accent);
+  font-size: 14px;
+  font-weight: 500;
+  transition: all .2s;
+}
+.mv-cta:hover {
+  background: var(--mv-accent);
+  color: var(--mv-bg);
+}
+.mv-cta--solid {
+  background: var(--mv-accent);
+  color: var(--mv-bg);
+}
+.mv-cta--solid:hover {
+  background: var(--c-sage-soft);
+  border-color: var(--c-sage-soft);
+}
+.mv-cta--ghost {
+  border-color: var(--mv-line-strong);
+  color: var(--mv-fg-85);
+}
+.mv-cta--ghost:hover {
+  background: var(--mv-band);
+  color: var(--mv-ink);
+  border-color: var(--mv-line-strong);
+}
+.mv-cta--lg {
+  padding: 16px 28px;
+  font-size: 15px;
+}
+
+@media (max-width: 900px) {
+  .mv-nav { display: none; }
+  .mv-header__inner { height: 64px; }
+}
+
+/* ─── Footer ───────────────────────────────── */
+
+.mv-footer {
+  margin-top: auto;
+  background: var(--mv-band);
+  border-top: 1px solid var(--mv-line);
+  padding: 64px 0 32px;
+}
+.mv-footer__grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 48px;
+}
+.mv-footer__col h4 {
+  font-family: var(--mv-sans);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--mv-fg-50);
+  margin: 0 0 16px;
+}
+.mv-footer__col ul {
+  list-style: none;
+  margin: 0; padding: 0;
+}
+.mv-footer__col li {
+  margin-bottom: 10px;
+  font-size: 14px;
+  color: var(--mv-fg-75);
+}
+.mv-footer__col a:hover { color: var(--mv-accent); }
+.mv-footer__bottom {
+  margin-top: 48px;
+  padding-top: 24px;
+  border-top: 1px solid var(--mv-line);
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--mv-fg-50);
+  letter-spacing: 0.04em;
+}
+.mv-footer__lead {
+  font-family: var(--mv-display);
+  font-size: 28px;
+  line-height: 1.2;
+  font-weight: 300;
+  margin: 0 0 16px;
+  letter-spacing: -0.01em;
+}
+.mv-footer__lead em {
+  color: var(--mv-accent);
+  font-style: italic;
+}
+@media (max-width: 800px) {
+  .mv-footer__grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+  .mv-footer__bottom { flex-direction: column; gap: 8px; }
+}
+
+/* ─── Page hero block ──────────────────────── */
+
+.mv-page-hero {
+  padding: 88px 0 72px;
+  border-bottom: 1px solid var(--mv-line);
+}
+.mv-eyebrow {
+  font-family: var(--mv-mono);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--mv-fg-55);
+  margin: 0 0 24px;
+}
+.mv-h1 {
+  font-family: var(--mv-display);
+  font-weight: 400;
+  font-size: clamp(48px, 7vw, 88px);
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+  margin: 0;
+  text-wrap: balance;
+}
+.mv-h1 em {
+  font-style: italic;
+  color: var(--mv-accent);
+}
+.mv-h2 {
+  font-family: var(--mv-display);
+  font-weight: 400;
+  font-size: clamp(36px, 4.5vw, 56px);
+  line-height: 1.05;
+  letter-spacing: -0.015em;
+  margin: 0;
+  text-wrap: balance;
+}
+.mv-h2 em {
+  font-style: italic;
+  color: var(--mv-accent);
+}
+.mv-h3 {
+  font-family: var(--mv-display);
+  font-weight: 400;
+  font-size: 28px;
+  line-height: 1.15;
+  margin: 0;
+}
+.mv-lead {
+  font-size: 18px;
+  line-height: 1.55;
+  color: var(--mv-fg-75);
+  max-width: 640px;
+  text-wrap: pretty;
+}
+
+/* ─── Reusable bits ────────────────────────── */
+
+.mv-placeholder {
+  background:
+    repeating-linear-gradient(135deg,
+      rgba(132, 196, 175, 0.18) 0 8px,
+      rgba(132, 196, 175, 0.06) 8px 16px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--mv-fg-55);
+  font: 11px/1.2 var(--mv-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-align: center;
+  padding: 16px;
+  border-radius: var(--mv-radius);
+}
+
+.mv-tag {
+  display: inline-block;
+  padding: 4px 10px;
+  border: 1px solid var(--mv-line-strong);
+  border-radius: var(--mv-radius-pill);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--mv-fg-70);
+  font-family: var(--mv-mono);
+}
+.mv-tag--accent {
+  border-color: var(--mv-accent);
+  color: var(--mv-accent);
+}
+
+.mv-card {
+  background: var(--mv-band);
+  border: 1px solid var(--mv-line);
+  border-radius: var(--mv-radius);
+  padding: 32px;
+}
+
+.mv-link {
+  color: var(--mv-accent);
+  border-bottom: 1px solid var(--mv-accent);
+  padding-bottom: 1px;
+  transition: opacity .2s;
+}
+.mv-link:hover { opacity: 0.7; }
+
+.mv-arrow::after {
+  content: " →";
+  display: inline-block;
+  transition: transform .2s;
+}
+a:hover .mv-arrow::after { transform: translateX(3px); }
+
+</style>
+  <style>
+    /* Sobre — page-specific */
+    .sobre-hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 80px;
+      align-items: end;
+    }
+    .sobre-hero-art {
+      aspect-ratio: 4 / 5;
+      border-radius: var(--mv-radius);
+    }
+    @media (max-width: 900px) {
+      .sobre-hero-grid { grid-template-columns: 1fr; gap: 48px; }
+    }
+
+    /* Manifesto — large kerned statement block */
+    .sobre-manifesto {
+      max-width: 920px;
+      margin: 0 auto;
+    }
+    .sobre-manifesto p {
+      font-family: var(--mv-display);
+      font-weight: 300;
+      font-size: clamp(26px, 3.2vw, 40px);
+      line-height: 1.35;
+      letter-spacing: -0.01em;
+      margin: 0 0 1.4em;
+      color: var(--mv-fg-90);
+      text-wrap: pretty;
+    }
+    .sobre-manifesto p:last-of-type { margin-bottom: 32px; }
+    .sobre-manifesto p em {
+      color: var(--mv-accent);
+      font-style: italic;
+    }
+    .sobre-manifesto__attr {
+      font-family: var(--mv-mono);
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--mv-fg-50);
+      margin-top: 32px;
+    }
+
+    /* History timeline */
+    .sobre-history {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 64px;
+    }
+    .sobre-history__years {
+      position: sticky;
+      top: 100px;
+      align-self: start;
+    }
+    .sobre-history__years h3 {
+      margin: 0 0 8px;
+      font-family: var(--mv-display);
+      font-size: 56px;
+      line-height: 1;
+      color: var(--mv-accent);
+    }
+    .sobre-history__years span {
+      font-family: var(--mv-mono);
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--mv-fg-55);
+    }
+    .sobre-history__items {
+      display: flex;
+      flex-direction: column;
+    }
+    .sobre-history__item {
+      display: grid;
+      grid-template-columns: 100px 1fr;
+      gap: 32px;
+      padding: 28px 0;
+      border-bottom: 1px solid var(--mv-line);
+    }
+    .sobre-history__item:last-child { border-bottom: none; }
+    .sobre-history__year {
+      font-family: var(--mv-display);
+      font-size: 32px;
+      color: var(--mv-fg-85);
+      line-height: 1;
+      padding-top: 4px;
+    }
+    .sobre-history__body h4 {
+      margin: 0 0 8px;
+      font-family: var(--mv-sans);
+      font-weight: 500;
+      font-size: 16px;
+      letter-spacing: 0.02em;
+    }
+    .sobre-history__body p {
+      margin: 0;
+      color: var(--mv-fg-70);
+      font-size: 15px;
+      line-height: 1.6;
+    }
+    @media (max-width: 800px) {
+      .sobre-history { grid-template-columns: 1fr; gap: 32px; }
+      .sobre-history__years { position: static; }
+      .sobre-history__item { grid-template-columns: 1fr; gap: 8px; padding: 24px 0; }
+    }
+
+    /* Pilares */
+    .sobre-pillars {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+    }
+    .sobre-pillar {
+      padding-top: 24px;
+      border-top: 1px solid var(--mv-accent);
+    }
+    .sobre-pillar__num {
+      font-family: var(--mv-mono);
+      font-size: 12px;
+      color: var(--mv-accent);
+      letter-spacing: 0.16em;
+      margin-bottom: 16px;
+    }
+    .sobre-pillar h3 {
+      font-family: var(--mv-display);
+      font-size: 32px;
+      font-weight: 400;
+      line-height: 1.1;
+      margin: 0 0 16px;
+      letter-spacing: -0.01em;
+    }
+    .sobre-pillar h3 em {
+      font-style: italic;
+      color: var(--mv-accent);
+    }
+    .sobre-pillar p {
+      color: var(--mv-fg-70);
+      font-size: 15px;
+      line-height: 1.65;
+      margin: 0;
+    }
+    @media (max-width: 800px) {
+      .sobre-pillars { grid-template-columns: 1fr; gap: 32px; }
+    }
+
+    /* Approach (clinical reasoning) */
+    .sobre-approach {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+    .sobre-approach__art {
+      aspect-ratio: 5 / 6;
+      border-radius: var(--mv-radius);
+    }
+    .sobre-approach ol {
+      list-style: none;
+      counter-reset: step;
+      margin: 32px 0 0;
+      padding: 0;
+    }
+    .sobre-approach li {
+      counter-increment: step;
+      padding: 20px 0;
+      border-bottom: 1px solid var(--mv-line);
+      display: grid;
+      grid-template-columns: 36px 1fr;
+      gap: 16px;
+      align-items: baseline;
+    }
+    .sobre-approach li::before {
+      content: counter(step, decimal-leading-zero);
+      font-family: var(--mv-mono);
+      font-size: 12px;
+      color: var(--mv-accent);
+      letter-spacing: 0.12em;
+    }
+    .sobre-approach li strong {
+      display: block;
+      font-family: var(--mv-display);
+      font-size: 22px;
+      font-weight: 400;
+      margin-bottom: 4px;
+    }
+    .sobre-approach li span {
+      font-size: 14px;
+      color: var(--mv-fg-70);
+      line-height: 1.6;
+    }
+    @media (max-width: 800px) {
+      .sobre-approach { grid-template-columns: 1fr; gap: 40px; }
+    }
+
+    /* Numbers strip */
+    .sobre-numbers {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 32px;
+      padding: 64px 0;
+      border-top: 1px solid var(--mv-line);
+      border-bottom: 1px solid var(--mv-line);
+    }
+    .sobre-num {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .sobre-num__big {
+      font-family: var(--mv-display);
+      font-size: clamp(48px, 6vw, 72px);
+      line-height: 1;
+      color: var(--mv-accent);
+      font-weight: 300;
+    }
+    .sobre-num__lbl {
+      font-size: 13px;
+      color: var(--mv-fg-60);
+      max-width: 200px;
+    }
+    @media (max-width: 720px) {
+      .sobre-numbers { grid-template-columns: repeat(2, 1fr); gap: 24px; padding: 40px 0; }
+    }
+  </style>
+</head>
+<body data-page="sobre">
+  <div data-screen-label="01 Sobre"></div>
+
+  <div data-mv-header></div>
+
+  <main>
+    <!-- Page hero -->
+    <section class="mv-page-hero">
+      <div class="mv-container">
+        <div class="sobre-hero-grid">
+          <div>
+            <p class="mv-eyebrow">Sobre o estúdio</p>
+            <h1 class="mv-h1">Pilates como<br><em>estudo do corpo.</em></h1>
+            <p class="mv-lead" style="margin-top: 32px;">
+              A MovArt nasceu da convicção de que cada corpo precisa ser lido antes de ser exercitado. Aqui, raciocínio clínico não é diferencial — é o ponto de partida.
+            </p>
+          </div>
+          <div class="mv-placeholder sobre-hero-art">
+            Foto · Fundadora no estúdio · 4:5
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Manifesto -->
+    <section class="mv-section">
+      <div class="mv-container">
+        <div class="sobre-manifesto">
+          <p>
+            Acreditamos que o movimento bem feito ensina o corpo a se reconhecer.
+          </p>
+          <p>
+            Por isso, antes de prescrever uma série, <em>escutamos</em>: o histórico, a queixa, a maneira como cada um se move pelo estúdio.
+          </p>
+          <p>
+            O que resulta não é uma sessão bonita — é um corpo que entende o próprio movimento.
+          </p>
+          <div class="sobre-manifesto__attr">— Filosofia MovArt</div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="mv-rule">
+
+    <!-- História -->
+    <section class="mv-section">
+      <div class="mv-container">
+        <div class="sobre-history">
+          <div class="sobre-history__years">
+            <h3>2021</h3>
+            <span>desde · presente</span>
+          </div>
+
+          <div class="sobre-history__items">
+            <div class="sobre-history__item">
+              <div class="sobre-history__year">2021</div>
+              <div class="sobre-history__body">
+                <h4>O começo, em uma sala</h4>
+                <p>A MovArt abre as portas em Bragança Paulista com um único Reformer e a ideia teimosa de que o atendimento individualizado deveria ser regra, não exceção.</p>
+              </div>
+            </div>
+
+            <div class="sobre-history__item">
+              <div class="sobre-history__year">2022</div>
+              <div class="sobre-history__body">
+                <h4>Estúdio completo</h4>
+                <p>Chegada do Cadillac, da Chair e do Barrel — o conjunto clássico do Pilates de aparelhos. As modalidades de reabilitação e gestantes ganham espaço próprio.</p>
+              </div>
+            </div>
+
+            <div class="sobre-history__item">
+              <div class="sobre-history__year">2023</div>
+              <div class="sobre-history__body">
+                <h4>Equipe multidisciplinar</h4>
+                <p>Fisioterapeutas e educadores físicos passam a compor o time. As avaliações se aprofundam: análise postural, testes funcionais e plano individual.</p>
+              </div>
+            </div>
+
+            <div class="sobre-history__item">
+              <div class="sobre-history__year">Hoje</div>
+              <div class="sobre-history__body">
+                <h4>+200 pacientes atendidos</h4>
+                <p>Mantemos a mesma escolha: até quatro pacientes por horário, sempre acompanhados de perto, e a leitura do corpo como ponto de partida — sempre.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pilares -->
+    <section class="mv-section mv-band-2">
+      <div class="mv-container">
+        <p class="mv-eyebrow">Três pilares</p>
+        <h2 class="mv-h2" style="margin-bottom: 64px;">No que acreditamos.</h2>
+
+        <div class="sobre-pillars">
+          <div class="sobre-pillar">
+            <div class="sobre-pillar__num">01</div>
+            <h3><em>Escuta</em> antes de carga.</h3>
+            <p>Toda primeira sessão começa com uma avaliação. Antes de prescrever, queremos entender: o que dói, o que trava, o que o corpo já sabe fazer e o que está pedindo para aprender.</p>
+          </div>
+
+          <div class="sobre-pillar">
+            <div class="sobre-pillar__num">02</div>
+            <h3><em>Plano</em> individual.</h3>
+            <p>Cada paciente tem um plano vivo, ajustado a cada sessão. Sem séries genéricas, sem turmas em massa. A progressão respeita o tempo do corpo, não o calendário.</p>
+          </div>
+
+          <div class="sobre-pillar">
+            <div class="sobre-pillar__num">03</div>
+            <h3><em>Raciocínio</em> clínico.</h3>
+            <p>Trabalhamos com base em avaliação, observação contínua e ajuste. Cada exercício é uma escolha justificada — não uma sequência decorada que serve para todos.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Como atendemos (passos) -->
+    <section class="mv-section">
+      <div class="mv-container">
+        <div class="sobre-approach">
+          <div>
+            <p class="mv-eyebrow">Como atendemos</p>
+            <h2 class="mv-h2">Da primeira conversa<br>à <em>autonomia.</em></h2>
+            <p class="mv-lead" style="margin-top: 24px;">
+              Quatro etapas que se repetem em ciclos curtos, para que o plano nunca fique parado.
+            </p>
+            <ol>
+              <li>
+                <div>
+                  <strong>Avaliação inicial</strong>
+                  <span>Anamnese, análise postural, testes de mobilidade e estabilidade. Definimos juntos os objetivos.</span>
+                </div>
+              </li>
+              <li>
+                <div>
+                  <strong>Plano individual</strong>
+                  <span>Montamos a sequência de aparelhos, o tempo de cada bloco e os marcadores de progresso.</span>
+                </div>
+              </li>
+              <li>
+                <div>
+                  <strong>Sessões guiadas</strong>
+                  <span>Até quatro pacientes por horário, sempre com profissional dedicada acompanhando cada execução.</span>
+                </div>
+              </li>
+              <li>
+                <div>
+                  <strong>Reavaliação</strong>
+                  <span>A cada 8–12 semanas, revisitamos os marcadores. O plano evolui para a próxima fase.</span>
+                </div>
+              </li>
+            </ol>
+          </div>
+          <div class="mv-placeholder sobre-approach__art">
+            Foto · Avaliação · 5:6
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Numbers -->
+    <section class="mv-section--tight">
+      <div class="mv-container">
+        <div class="sobre-numbers">
+          <div class="sobre-num">
+            <div class="sobre-num__big">2021</div>
+            <div class="sobre-num__lbl">ano de fundação em Bragança Paulista</div>
+          </div>
+          <div class="sobre-num">
+            <div class="sobre-num__big">200+</div>
+            <div class="sobre-num__lbl">pacientes atendidos desde a fundação</div>
+          </div>
+          <div class="sobre-num">
+            <div class="sobre-num__big">09</div>
+            <div class="sobre-num__lbl">modalidades, todas com plano individual</div>
+          </div>
+          <div class="sobre-num">
+            <div class="sobre-num__big">máx 4</div>
+            <div class="sobre-num__lbl">pacientes por horário</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="mv-section">
+      <div class="mv-container" style="text-align: center;">
+        <h2 class="mv-h2" style="max-width: 720px; margin: 0 auto 32px;">
+          Vamos começar pela <em>leitura</em> do seu corpo?
+        </h2>
+        <div style="display: inline-flex; gap: 16px; flex-wrap: wrap; justify-content: center;">
+          <a class="mv-cta mv-cta--solid mv-cta--lg" href="sessao-avaliacao.html">Agendar sessão de avaliação</a>
+          <a class="mv-cta mv-cta--ghost mv-cta--lg" href="modalidades.html">Ver modalidades</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div data-mv-footer></div>
+  <script>
+// MovArt Pilates — shared header & footer
+// Renders into [data-mv-header] and [data-mv-footer] slots on each page.
+// The current page sets its slug via <body data-page="...">
+
+(function () {
+  const NAV = [
+    { slug: 'index',         label: 'Início',       href: 'index.html' },
+    { slug: 'sobre',         label: 'Sobre',        href: 'sobre.html' },
+    { slug: 'modalidades',   label: 'Modalidades',  href: 'modalidades.html' },
+    { slug: 'equipe',        label: 'Equipe',       href: 'equipe.html' },
+    { slug: 'estudio',       label: 'Estúdio',      href: 'estudio.html' },
+    { slug: 'horarios',      label: 'Horários',     href: 'horarios.html' },
+    { slug: 'blog',          label: 'Diário',       href: 'blog.html' },
+    { slug: 'contato',       label: 'Contato',      href: 'contato.html' },
+  ];
+
+  const LOGO = `
+    <svg viewBox="0 0 100 100" width="32" height="32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <g fill="none" stroke="#84C4AF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="50" cy="22" r="9"/>
+        <path d="M50 33 C 38 45, 38 60, 50 70 C 62 60, 62 45, 50 33 Z"/>
+        <path d="M28 78 Q 50 90 72 78"/>
+      </g>
+    </svg>
+  `;
+
+  function renderHeader(currentSlug) {
+    const navHtml = NAV.map(item => {
+      const cls = item.slug === currentSlug ? 'is-active' : '';
+      return `<a href="${item.href}" class="${cls}">${item.label}</a>`;
+    }).join('');
+
+    return `
+      <header class="mv-header">
+        <div class="mv-container mv-header__inner">
+          <a class="mv-brand" href="index.html" aria-label="MovArt Pilates · Início">
+            <span class="mv-brand__icon">${LOGO}</span>
+            <span class="mv-brand__name">MovArt <span>Pilates</span></span>
+          </a>
+          <nav class="mv-nav" aria-label="Navegação principal">${navHtml}</nav>
+          <a class="mv-cta" href="sessao-avaliacao.html">Sessão de avaliação <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </header>
+    `;
+  }
+
+  function renderFooter() {
+    return `
+      <footer class="mv-footer">
+        <div class="mv-container">
+          <div class="mv-footer__grid">
+            <div class="mv-footer__col">
+              <p class="mv-footer__lead">
+                Cada corpo é um <em>estudo de caso.</em>
+              </p>
+              <p style="font-size:14px; color: var(--mv-fg-70); margin: 0; max-width: 360px;">
+                Estúdio de Pilates em Bragança Paulista, com atendimento individualizado e raciocínio clínico aplicado ao movimento.
+              </p>
+            </div>
+            <div class="mv-footer__col">
+              <h4>Estúdio</h4>
+              <ul>
+                <li><a href="sobre.html">Sobre</a></li>
+                <li><a href="modalidades.html">Modalidades</a></li>
+                <li><a href="equipe.html">Equipe</a></li>
+                <li><a href="estudio.html">O espaço</a></li>
+              </ul>
+            </div>
+            <div class="mv-footer__col">
+              <h4>Visite</h4>
+              <ul>
+                <li><a href="horarios.html">Horários</a></li>
+                <li><a href="sessao-avaliacao.html">Sessão de avaliação</a></li>
+                <li><a href="blog.html">Diário</a></li>
+                <li><a href="contato.html">Contato</a></li>
+              </ul>
+            </div>
+            <div class="mv-footer__col">
+              <h4>Contato</h4>
+              <ul>
+                <li>Bragança Paulista — SP</li>
+                <li><a href="https://wa.me/5511930502841" target="_blank" rel="noopener">WhatsApp</a></li>
+                <li><a href="https://instagram.com/movart.pilates" target="_blank" rel="noopener">Instagram</a></li>
+                <li>contato@movartpilates.com</li>
+              </ul>
+            </div>
+          </div>
+          <div class="mv-footer__bottom">
+            <span>© ${new Date().getFullYear()} MovArt Pilates · Bragança Paulista</span>
+            <span>Movimento com raciocínio clínico</span>
+          </div>
+        </div>
+      </footer>
+    `;
+  }
+
+  function init() {
+    const slug = document.body.getAttribute('data-page') || '';
+    const headerSlot = document.querySelector('[data-mv-header]');
+    const footerSlot = document.querySelector('[data-mv-footer]');
+    if (headerSlot) headerSlot.innerHTML = renderHeader(slug);
+    if (footerSlot) footerSlot.innerHTML = renderFooter();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+
+</script>
+</body>
+</html>
